@@ -592,6 +592,9 @@ function route() {
   document.body.classList.remove('has-cta');
   const h = location.hash.slice(1) || 'alert';
   let m;
+  // 알림(잠금) 화면은 한 화면에 고정: 휠로 위아래로 움직이지 않게 함
+  $('#scr').style.overflow = h === 'alert' ? 'hidden' : '';
+  if (h === 'alert') $('#scr').scrollTop = 0;
   if (h === 'alert') alertScreen(); else if (h === 'home') home();
   else if (h === 'search') search(st.q);
   else if (h === 'credits') credits();
