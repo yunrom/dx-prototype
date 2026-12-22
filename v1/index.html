@@ -292,6 +292,9 @@ const tab = () => {};
 const fitPhone = () => { const z = innerWidth >= 520 ? Math.min(1, (innerHeight - 40) / 864, (innerWidth - 40) / 410) : 1; document.documentElement.style.setProperty('--z', z.toFixed(3)); };
 addEventListener('resize', fitPhone); fitPhone();
 window.imgErr = el => { if (!el.dataset.r) { el.dataset.r = 1; setTimeout(() => { el.src = el.src.split('?')[0] + '?r=' + Date.now(); }, 400); } else { el.style.visibility = 'hidden'; } };
+// 가격 소식 배너 문구: 첫 배너는 '저렴하게 구매해요', 다음 배너는 가장 저렴한 상품의 %로
+const iga = w => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >= 0 && c < 11172 && c % 28 ? '이' : '가'; };
+const bnText = (id, k) => { const nm = ITEMS[id].name, b = best(id), d = b ? diffOf(b) : {}; return k && d.d < 0 ? `건강한 ${esc(nm)}${iga(nm)}<br>${d.pct}%나 저렴해요` : `건강한 ${esc(nm)}<br>저렴하게 구매해요`; };
 const best = id => { const ps = (byItem[id] || []).filter(p => !p.f && diffOf(p).d !== undefined); return ps.sort((a, b) => a.up - b.up)[0]; };
 const cheaperCount = id => (byItem[id] || []).filter(p => !p.l.every(l => l === 'GAP') && (diffOf(p).d ?? 1) < 0).length;
 const badge = d => d.d === undefined ? '' : `<span class="badge ${d.cls}">${d.d < 0 ? '▼' : '▲'}${d.pct}%</span>`;
@@ -318,7 +321,7 @@ function home() {
   const deals = dealList().slice(0, 12);
   const news = newsList().slice(0, 8);
   const bn = [['i06', cheaperCount('i06')], ...news.filter(x => x[0] !== 'i06').slice(0, 1)];
-  const banners = `<div class="banners" id="bns"><a class="bnr b0" href="#search"><div><small>쇼핑몰 6곳 한 번에</small><b>건강한 식재료,<br>일반 평균과 비교해요</b><span>식재료 찾기 ›</span></div>${pic('i25', 'bimg')}</a>${bn.map(([id, n], k) => `<a class="bnr b${k + 1}" href="#item-${id}"><div><small>이번 주 가격 소식</small><b>건강한 ${esc(ITEMS[id].name)} ${n}개가<br>저렴해요</b><span>보러 가기 ›</span></div>${pic(id, 'bimg')}</a>`).join('')}</div><div class="dots">${[0, ...bn].map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>`;
+  const banners = `<div class="banners" id="bns"><a class="bnr b0" href="#search"><div><small>쇼핑몰 6곳 한 번에</small><b>건강한 식재료,<br>비교하며 구매해요</b><span>식재료 찾기 ›</span></div>${pic('i25', 'bimg')}</a>${bn.map(([id, n], k) => `<a class="bnr b${k + 1}" href="#item-${id}"><div><small>이번 주 가격 소식</small><b>${bnText(id, k)}</b><span>보러 가기 ›</span></div>${pic(id, 'bimg')}</a>`).join('')}</div><div class="dots">${[0, ...bn].map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>`;
   const quickHtml = `<div class="quick">${GROUPS.map((g, i) => `<a href="#group-${i}">${GIMG[i] ? pic(GIMG[i], 'qimg') : '<span class="qimg ph">…</span>'}<span>${esc(g)}</span></a>`).join('')}</div><a class="allbtn" href="#all">전체 식재료 ${D.items.length}개 모아보기 ›</a>`;
   $('#mn').innerHTML = `<a class="sbar" href="#search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>어떤 식재료를 찾으세요?</a>${banners}${quickHtml}
   <div id="s-fav"></div>${shead(IC.star, '자주 사는 식재료', '저장해 둔 식재료의 가장 저렴한 가격', more('fav'))}${fav.length ? `<div class="hscroll">${fav.map(iTile).join('')}</div>` : '<p class="empty">저장한 식재료가 없어요</p>'}
