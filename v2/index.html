@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145A45">
+<title>건강한 식재료 가격 비교 v2</title>
+<meta name="claude:search" content="건강한 식재료(유기농·무농약·무항생제 등)를 쇼핑몰 6곳에서 모아 일반 상품 평균가와 100g당 가격 차이를 보여 주는 휴대폰 앱 프로토타입 v1입니다. 식재료를 고르고, 인증·표시로 거르고, 상품의 가격 차이와 표시의 뜻을 확인한 뒤 쇼핑몰로 이동합니다. 초록 계열 디자인과 식재료 사진을 쓴 클릭 프로토타입입니다.">
+<style>
+:root{color-scheme:light;
+/* ── 디자인 시스템 (v2) ──
+   색 역할: 주요 행동 --g / 주요 행동 옅은 바탕 --g2 / 할인·저렴 --sale / 비쌈·보조 글자 --sub / 경고·확인 필요 --warn / 경고 옅은 바탕 --warn2 / 바탕 --paper·--box / 글자 --ink / 선 --line
+   글자 4단계: 제목 22 / 소제목 18 / 본문 15 / 보조 12 (잠금 화면 시계만 예외)
+   부품: 주요 버튼 .btn.main / 보조 버튼 .btn / 칩 .chip·.filters button·.gchips button / 카드 .card / 입력창 .gsearch·.sbar / 안내 상자 .state */
+--fs-t:22px;--fs-h:18px;--fs-b:15px;--fs-s:12px;--warn2:#fff4d6;--bg:#e8ece9;--paper:#FFFFFF;--card:#FFFFFF;--ink:#252925;--sub:#6b706a;--line:#e6eae7;--box:#f4f6f4;--g:#145A45;--g2:#E2F1E8;--g3:#bcdccb;--sale:#F26B5B;--sale2:#fde9e6;--up:#6b706a;--down:#F26B5B;--warn:#9a6a00;--sh:0 6px 20px rgb(32 70 40/.08)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-b)/1.5 "Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--paper);display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:5;background:rgb(255 255 255/.94);backdrop-filter:blur(8px);padding:12px 16px;display:flex;align-items:center;gap:10px;min-height:64px}
+header h1{font-size:var(--fs-h);margin:0;line-height:1.25;flex:1;font-weight:800}
+header h1{word-break:keep-all}
+header h1.long{font-size:var(--fs-b);line-height:1.3}
+header .crumb{display:block;font-size:var(--fs-s);color:var(--sub);font-weight:500}
+main{flex:1;padding:4px 16px 110px}
+button,.btn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.main,.btn.main{background:var(--g);color:#fff;border-color:var(--g);font-weight:700;border-radius:99px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7cc47f;outline-offset:2px}
+.back,.homebtn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--card);border:0;box-shadow:var(--sh);font-size:var(--fs-h)}
+.homebtn svg,.back svg{width:20px;height:20px}
+h2{font-size:var(--fs-h);font-weight:800;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font-size:var(--fs-s);color:var(--g);font-weight:600}
+.hero{background:linear-gradient(135deg,#145A45,#2f7d62);color:#fff;border-radius:24px;padding:22px 20px;position:relative;overflow:hidden;margin-top:6px}
+.hero h3{margin:0 0 4px;font-size:var(--fs-t);line-height:1.3}
+.hero p{margin:0 0 16px;opacity:.9;font-size:var(--fs-b)}
+.hero img{position:absolute;right:-18px;bottom:-18px;width:130px;height:130px;object-fit:cover;border-radius:50%;border:5px solid rgb(255 255 255/.35)}
+.hero .search{position:relative;z-index:1;max-width:72%}
+.search{display:flex;gap:8px;background:var(--card);border-radius:99px;padding:4px 4px 4px 16px;box-shadow:var(--sh);align-items:center}
+.search input{flex:1;font:inherit;font-size:var(--fs-b);min-height:44px;border:0;background:none;color:var(--ink);outline:none}
+.search button{min-height:40px;padding:6px 14px}
+.list{display:grid;gap:12px}
+.card{display:block;border:0;border-radius:20px;padding:14px;background:var(--card);color:inherit;text-decoration:none;box-shadow:var(--sh)}
+.pcard{display:flex;gap:12px;align-items:stretch}
+.thumb{flex:none;width:84px;height:84px;border-radius:16px;object-fit:cover;background:var(--g2)}
+.ph{display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--g);font-size:var(--fs-t)}
+.pbody{flex:1;display:flex;flex-direction:column;gap:2px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.name{font-weight:800;font-size:var(--fs-b)}
+.meta{font-size:var(--fs-s);color:var(--sub)}
+.price{font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chip{font-size:var(--fs-s);border:0;border-radius:99px;padding:3px 10px;background:var(--g2);color:var(--g);font-weight:600;min-height:0}
+button.chip{min-height:32px;padding:4px 12px;font-size:var(--fs-s)}
+.chip.gap{background:var(--warn2);color:var(--warn)}.chip.unk{background:#f1f1ef;color:#555;outline:1px dashed #bbb}
+.diff{margin-top:4px;font-size:var(--fs-b);font-weight:700}
+.diff.up{color:var(--up)}.diff.down{color:var(--down)}.diff.none{color:var(--warn);font-weight:600}
+.badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:var(--fs-s);font-weight:800}
+.badge.down{background:var(--sale2);color:var(--sale)}.badge.up{background:#eef0ee;color:var(--up)}
+.hscroll{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:4px 16px 10px;scroll-snap-type:x mandatory;scroll-padding-inline:16px}
+.fav{flex:none;width:150px;scroll-snap-align:start;padding:0;overflow:hidden}
+.fav img,.fav .ph{width:100%;height:110px;object-fit:cover;display:flex;background:var(--g2)}
+.fav .fb{padding:10px 12px 12px}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.groups a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;font-size:var(--fs-s);font-weight:600;text-align:center}
+.groups img,.groups .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:#fff;box-shadow:var(--sh)}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:0 -16px;padding-inline:16px}
+.filters button{flex:none;min-height:38px;border-radius:99px;font-size:var(--fs-b);border:0;box-shadow:0 2px 8px rgb(32 70 40/.06)}
+.filters button[aria-pressed=true]{background:var(--g);color:#fff}
+.cover{position:relative;border-radius:24px;overflow:hidden;height:190px;background:var(--g2);margin-top:4px}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover .cv{position:absolute;inset:auto 0 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,rgb(15 40 22/.78));color:#fff}
+.cover .cv b{font-size:var(--fs-t)}
+.cover .cv .meta{color:#e4f1e4}
+.basis{background:var(--g2);border-radius:18px;padding:12px 16px;font-size:var(--fs-b);margin-top:12px}
+.basis b{font-size:var(--fs-h);color:var(--g)}
+.tools{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.star{font-size:var(--fs-b);border-radius:99px;border:0;box-shadow:var(--sh)}
+.star[aria-pressed=true]{color:var(--g);font-weight:700}
+.pimg{width:100%;height:240px;object-fit:cover;border-radius:24px;background:var(--g2);display:block}
+.big{font-size:var(--fs-t);font-weight:800;line-height:1.3;margin:12px 0 4px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.info div{background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.info div span{display:block;font-size:var(--fs-s);color:var(--sub)}
+.info div b{font-size:var(--fs-b)}
+.info .wide{grid-column:1/-1}
+.cta{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:12px 16px 18px;background:linear-gradient(transparent,#fff 30%);z-index:6}
+.cta button{width:100%;min-height:54px;font-size:var(--fs-h);box-shadow:0 8px 20px rgb(46 125 79/.35)}
+dl{display:grid;grid-template-columns:6.5em 1fr;gap:8px 10px;margin:12px 0;font-size:var(--fs-b)}
+dt{color:var(--sub)}dd{margin:0}
+.note{font-size:var(--fs-s);color:var(--sub)}
+.empty{text-align:center;padding:28px 8px;color:var(--sub)}
+.sheet-bg{position:fixed;inset:0;background:rgb(10 30 15/.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--card);width:100%;max-width:430px;border-radius:28px 28px 0 0;padding:22px 20px 26px;max-height:85vh;overflow:auto}
+.sheet h3{margin:0 0 4px;font-size:var(--fs-h)}
+.sheet .acts{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:18px}
+.sheet .acts>*{border-radius:99px;min-height:50px}
+.mini{display:flex;gap:12px;align-items:center;background:var(--box);border-radius:16px;padding:10px;margin:10px 0}
+.mini img,.mini .ph{width:56px;height:56px;border-radius:12px;object-fit:cover}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--sub);font-size:var(--fs-b)}
+.ver{font-size:var(--fs-s);color:var(--sub);text-align:center;margin-top:28px}
+.ver a{color:inherit}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pick .btn{border-radius:99px;font-size:var(--fs-s);min-height:36px}
+.bar{position:relative;height:12px;background:var(--box);border-radius:99px;margin-top:8px}
+.bar i{position:absolute;inset-block:0;left:0;border-radius:99px;background:var(--sub)}
+.bar i.up{background:var(--up)}.bar i.down{background:var(--down)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.sec{background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.sec .card{box-shadow:none;padding:0}
+.sec h3{margin:0 0 8px;font-size:var(--fs-b);display:flex;justify-content:space-between}
+.phone{background:#3a2a1a url(img/bg_dog2.jpg) center bottom/cover no-repeat;color:#fff;position:relative;min-height:calc(100% + 134px);box-sizing:border-box;padding:60px 14px;margin:-4px -16px -130px}
+.phone .time{text-align:center;font-size:64px;font-weight:300;margin:10px 0 2px;text-shadow:0 2px 12px rgb(0 0 0/.35)}
+.phone .date{text-align:center;opacity:.95;margin-bottom:40px;text-shadow:0 1px 8px rgb(0 0 0/.4)}
+.noti{display:flex;gap:12px;align-items:center;background:rgb(255 255 255/.88);backdrop-filter:blur(12px);box-shadow:0 4px 16px rgb(0 0 0/.15);color:#111;border-radius:22px;padding:12px 14px;text-decoration:none}
+.noti img,.noti .ph{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none}
+.noti .from{font-size:var(--fs-s);color:#555;display:flex;justify-content:space-between}
+.noti b{display:block;margin:2px 0;font-size:var(--fs-b)}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.6}}a.card,.groups a{transition:transform .12s}a.card:active,.groups a:active{transform:scale(.98)}}
+.bnav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:7;background:var(--card);border-radius:99px;box-shadow:0 8px 24px rgb(32 70 40/.18);padding:6px;display:flex}
+.bnav a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;color:var(--sub);text-decoration:none;font-weight:700}
+.bnav a.on{background:var(--g2);color:var(--g)}
+.bnav svg{width:22px;height:22px}
+.has-cta .bnav{display:none}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:var(--fs-h);flex:1}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--g);display:flex;align-items:center;justify-content:center}
+.brand i svg{width:18px;height:18px;color:#fff}
+.sbar{display:flex;align-items:center;gap:8px;background:#f3f5f3;border-radius:14px;padding:0 14px;min-height:48px;color:var(--sub);text-decoration:none;margin:4px 0 6px}
+.sbar svg{width:18px;height:18px}
+.shead{margin:28px 0 12px}
+.shead h2{margin:0;display:flex;align-items:center;justify-content:flex-start;gap:8px}
+.shead h2 i{width:26px;height:26px;border-radius:8px;background:var(--g2);color:var(--g);display:flex;align-items:center;justify-content:center;font-style:normal}
+.shead h2 i svg{width:16px;height:16px}
+.shead p{margin:2px 0 0 34px;font-size:var(--fs-s);color:var(--sub)}
+.tile{flex:none;width:132px;text-decoration:none;color:inherit;scroll-snap-align:start}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:12px}
+.tgrid .tile{width:auto}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.gchips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 12px;font:inherit;font-size:var(--fs-s);font-weight:600;cursor:pointer}
+.gchips button:active{background:var(--g2);color:var(--g)}
+.gsec{scroll-margin-top:72px;margin-top:22px}
+.gsec h2{margin:0;font-size:var(--fs-h)}.gsec h2 small{font-size:var(--fs-s);color:var(--sub);font-weight:500}
+.allbtn{display:block;margin:12px 0 0;padding:12px;border-radius:99px;background:var(--g2);color:var(--g);text-align:center;font-weight:700;font-size:var(--fs-b);text-decoration:none}
+.tgrid .tile .tim{width:100%;height:auto;aspect-ratio:1}
+.smore{margin-left:auto;font-size:var(--fs-s);font-weight:600;color:var(--g);text-decoration:none;white-space:nowrap}
+.bstep{display:flex;gap:12px;align-items:flex-start}
+.bstep>i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-style:normal;font-weight:700;font-size:var(--fs-s);display:flex;align-items:center;justify-content:center}
+.bstep p{margin:4px 0 0;line-height:1.55}
+.tile .tim{position:relative;width:132px;height:132px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.tile .tim img,.tile .tim .ph{width:100%;height:100%;object-fit:cover;display:flex}
+.rib{position:absolute;top:6px;left:6px;display:flex;flex-direction:column;gap:3px}
+.rib span{background:var(--g2);color:var(--g);box-shadow:0 1px 3px rgb(0 0 0/.08);font-size:var(--fs-s);font-weight:800;border-radius:6px;padding:2px 6px;line-height:1.3}
+.rib span.lt{background:#fff;color:var(--g)}
+.tile .tn{font-size:var(--fs-b);margin-top:8px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .tp{font-weight:800;font-size:var(--fs-b);margin-top:2px}
+.pct{font-weight:800;font-size:var(--fs-b);margin-left:4px}
+.pct.down{color:var(--sale)}.pct.up{color:var(--up)}
+.tile .tm{font-size:var(--fs-s);color:var(--sub);margin-top:2px}
+.graph{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.graph h4{margin:0 0 4px;font-size:var(--fs-b)}
+.graph .msg{font-weight:800;color:var(--g);font-size:var(--fs-b);margin-bottom:12px}
+.graph .msg.up{color:var(--up)}
+.track{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#cfe8cc,#f3d6d2);margin:26px 6px 10px}
+.track .mk{position:absolute;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgb(0 0 0/.25)}
+.track .mk.me{background:var(--g)}
+.track .mk.avg{background:var(--ink);width:4px;height:22px;border-radius:2px;border:0;box-shadow:none}
+.track .lb{position:absolute;bottom:16px;transform:translateX(-50%);font-size:var(--fs-s);font-weight:800;white-space:nowrap}
+.grows{display:grid;gap:6px;margin-top:14px;font-size:var(--fs-b)}
+.grows div{display:flex;justify-content:space-between}
+.grows b{font-weight:800}
+.app{position:relative}
+.bnav,.cta,.sheet-bg{position:absolute}
+.app{height:100vh;height:100dvh;overflow:hidden;transform:translateZ(0)}
+.scr{height:100%;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column}
+.bnav,.cta,.sheet-bg{position:fixed}
+.cta,.bnav{max-width:100%}
+main{padding-bottom:40px}
+.has-cta main{padding-bottom:130px}
+.scr,.hscroll,.filters{scrollbar-width:none}.scr::-webkit-scrollbar,.hscroll::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
+@media (min-width:520px){
+  body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 0;background:radial-gradient(circle at 30% 20%,#eef3f0,#d6e0da)}
+  body{overflow:hidden;padding:0;height:100vh}
+  .app{width:390px;height:844px;max-width:none;flex:none;zoom:var(--z,1);min-height:0;border-radius:44px;box-shadow:0 0 0 10px #252925,0 30px 60px rgb(20 50 25/.35);margin:0}
+}
+.tp{white-space:nowrap}.tm{white-space:normal;word-break:keep-all;line-height:1.35}
+.fnote{margin:22px 4px 0;font-size:var(--fs-s);line-height:1.55;color:#8a958d;text-align:center;word-break:keep-all}
+.banners{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin:14px 0 6px;border-radius:22px;scrollbar-width:none}
+.banners::-webkit-scrollbar{display:none}
+.bnr{flex:0 0 100%;scroll-snap-align:start;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:184px;padding:22px 16px 22px 22px;box-sizing:border-box;color:#fff;text-decoration:none;border-radius:22px;background:linear-gradient(135deg,#145A45,#2c7a5e)}
+.bnr.b1{background:linear-gradient(135deg,#e2594a,#F26B5B)}.bnr.b2{background:linear-gradient(135deg,#1d6a52,#4a9478)}
+.bnr small{display:block;font-size:var(--fs-s);opacity:.85;margin-bottom:4px}.bnr b{display:block;font-size:var(--fs-h);line-height:1.35}.bnr span{display:inline-block;margin-top:10px;font-size:var(--fs-s);font-weight:700;background:rgb(255 255 255/.22);padding:4px 10px;border-radius:99px}
+.bnr .bimg{width:118px;height:118px;flex:none;border-radius:50%;object-fit:cover;border:3px solid rgb(255 255 255/.5)}
+.dots{display:flex;justify-content:center;gap:5px;margin-bottom:6px}.dots i{width:6px;height:6px;border-radius:99px;background:#d5ddd8;transition:width .2s}.dots i.on{width:16px;background:var(--g)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px;margin:14px 0 8px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--ink);font-size:var(--fs-s);font-weight:600;text-align:center;word-break:keep-all}
+.quick .qimg{width:62px;height:62px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 2px #fff,0 0 0 3px #d9e9df}
+.quick a:active .qimg{transform:scale(.94)}
+.gsearch{display:flex;align-items:center;gap:8px;background:#f3f5f3;border-radius:14px;padding:11px 14px;margin:6px 0 4px;color:#8a958d}
+/* 스크롤해도 검색창이 머리 아래에 붙어 따라옴. 흰 테두리로 뒤 내용을 가림 */
+.gsearch{position:sticky;top:64px;z-index:4;box-shadow:0 0 0 8px var(--paper)}
+.gsearch svg{width:18px;height:18px;flex:none}
+.gsearch input{border:0;background:none;outline:none;font:inherit;font-size:var(--fs-b);color:var(--ink);width:100%}
+#gn{margin:6px 2px 10px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}.jump .btn{background:var(--g);color:#fff;border-radius:99px;padding:9px 16px;font-weight:700;text-decoration:none;font-size:var(--fs-b)}
+.drawer-bg{justify-content:flex-end;align-items:stretch;overflow:hidden;animation:dfade .25s ease-out}
+@keyframes dfade{from{background:rgb(10 30 15/0)}}
+.drawer-bg.closing{animation:dfadeout .22s ease-in forwards}
+@keyframes dfadeout{to{background:rgb(10 30 15/0)}}
+.drawer-bg.closing .drawer{animation:dout .22s cubic-bezier(.4,0,1,1) forwards}
+@keyframes dout{to{transform:translateX(100%)}}
+.drawer{background:#f4f6f4;width:80%;max-width:310px;height:100%;overflow:auto;box-sizing:border-box;animation:din .3s cubic-bezier(.2,.8,.2,1);will-change:transform;padding-bottom:24px}
+@keyframes din{from{transform:translateX(100%)}to{transform:none}}
+.dtop{background:linear-gradient(135deg,#1d6a52,#145A45);color:#fff;padding:20px 16px 46px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.dbrand{display:flex;gap:10px;align-items:center}.dbrand i{width:38px;height:38px;border-radius:12px;background:rgb(255 255 255/.2);display:grid;place-items:center;flex:none}.dbrand i svg{width:22px;height:22px}
+.dbrand b{display:block;font-size:var(--fs-h)}.dbrand span{font-size:var(--fs-s);opacity:.85}
+.dclose{background:rgb(255 255 255/.2);color:#fff;border:0;width:34px;height:34px;min-height:34px;border-radius:50%;padding:0;font-size:var(--fs-b);box-shadow:none}
+.dquick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-30px 12px 4px;background:var(--card);border-radius:18px;padding:8px;box-shadow:0 6px 18px rgb(20 60 30/.12)}
+.dquick a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:var(--fs-s);font-weight:700}
+.dquick a svg{width:22px;height:22px;color:var(--g)}.dquick a.on{background:var(--g2);color:var(--g)}
+.dgroup{background:var(--card);margin:12px 12px 0;border-radius:18px;padding:6px 6px 4px;box-shadow:0 2px 8px rgb(20 60 30/.05)}
+.dsec{margin:8px 10px 4px;font-size:var(--fs-s);color:var(--g);font-weight:800;letter-spacing:.02em}
+.drawer .mi{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--fs-b)}
+.drawer .mi+.mi{border-top:1px solid #edf1ed;border-radius:0}.drawer .mi span{flex:1}.drawer .mi em{font-style:normal;color:#b5bdb7;font-size:var(--fs-h)}
+.drawer .mi.on{background:var(--g2);color:var(--g);border-radius:12px}
+.mic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}.mic svg{width:18px;height:18px}
+.mic{background:var(--g2);color:var(--g)} /* v2: 메뉴 아이콘도 주요 행동 옅은 바탕 하나로 */
+#s-fav,#s-deal,#s-news,#s-basis{scroll-margin-top:72px}
+img.fit{object-fit:contain!important;background:#fff;padding:4px;box-sizing:border-box}
+.hwrap{position:relative}
+.harr{position:absolute;top:calc(50% - 40px);width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:0;background:rgb(255 255 255/.95);box-shadow:0 2px 10px rgb(0 0 0/.18);font-size:var(--fs-t);line-height:1;color:var(--ink);display:none;z-index:2;cursor:pointer}
+.harr.l{left:2px}.harr.r{right:2px}.harr[hidden]{display:none!important}
+@media (hover:hover) and (pointer:fine){.harr{display:grid;place-items:center}.hscroll,.banners,.filters{cursor:grab}}
+.dragging{cursor:grabbing!important;scroll-snap-type:none!important;user-select:none}
+/* v2 부품: 칩 (거르기·카테고리 바로가기·시안 고르기)은 모두 같은 모양 */
+.filters button,.gchips button,button.chip,.pick .btn{min-height:36px;padding:6px 14px;border-radius:99px;font-size:var(--fs-s);font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:none}
+.filters button[aria-pressed=true],.gchips button:active{background:var(--g);color:#fff;border-color:var(--g)}
+/* v2 부품: 주요 버튼은 초록 바탕 알약 하나로 */
+.jump .btn,.btn.main,button.main{background:var(--g);color:#fff;border-color:var(--g);font-weight:700;border-radius:99px}
+/* v2 부품: 안내 상자 (빈 데이터·오류·처리 완료) */
+.state{text-align:center;padding:28px 18px;margin:16px 0;border-radius:20px;background:var(--box)}
+.state .si{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-t);font-weight:800}
+.state h3{margin:0 0 4px;font-size:var(--fs-h)}
+.state p{margin:0 0 14px;color:var(--sub);font-size:var(--fs-b);word-break:keep-all}
+.state .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.state.empty .si{background:var(--g2);color:var(--g)}
+.state.error{background:var(--warn2)}.state.error .si{background:#fff;color:var(--warn)}
+.state.done .si{background:var(--g);color:#fff}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-size:var(--fs-b);font-weight:600;white-space:nowrap;box-shadow:0 8px 20px rgb(0 0 0/.2);animation:tin .2s ease-out}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+.dsw{display:flex;gap:12px;align-items:center}.dsw i{width:36px;height:36px;border-radius:10px;flex:none;border:1px solid var(--line)}
+#mn .card .gchips .btn{min-height:36px;padding:6px 14px;font-size:var(--fs-s);font-weight:600}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="scr" id="scr">
+  <header id="hd"><h1>건강한 식재료 가격 비교</h1></header>
+  <main id="mn"><p class="empty">불러오는 중…</p></main>
+  </div>
+  <nav class="bnav" id="bn" aria-label="메뉴"><a href="#home" id="bnh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>홈</span></a></nav>
+<div id="sh"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="img/index.js"></script>
+<script>
+{
+const D = window.DATA;
+const GROUPS = ['채소','과일','쌀·곡물·견과','달걀·우유·요거트','고기','두부·된장·가루'];
+D.items.forEach(i => { if (!GROUPS.includes(i.group)) i.group = '기타'; });
+if (D.items.some(i => i.group === '기타')) GROUPS.push('기타');
+const LABELS = {
+  '유기농': {kind:'친환경 인증', yes:'합성농약·화학비료를 안 썼어요 (축산물은 유기 사료)', no:'맛·영양이 더 좋다는 뜻은 아니에요', by:'친환경농어업법'},
+  '무농약': {kind:'친환경 인증', yes:'합성농약을 안 썼어요', no:'화학비료는 조금 썼을 수 있어요', by:'친환경농어업법'},
+  '무농약 또는 유기농': {kind:'친환경 인증', yes:'합성농약을 안 썼어요', no:'유기농인지 무농약인지는 몰라요', by:'상품 상세 정보 (12/21 확인)'},
+  '무항생제': {kind:'축산 표시', yes:'항생제 없는 사료로 길렀어요', no:'유기 사료를 먹였다는 뜻은 아니에요', by:'무항생제 축산물 인증'},
+  '동물복지': {kind:'사육환경 표시', yes:'넓고 좋은 환경에서 길렀어요', no:'항생제·사료와는 관계없어요', by:'농림축산검역본부'},
+  '방사·난각번호 1-2번': {kind:'사육환경 표시', yes:'1번 방사, 2번 축사 안 바닥에서 길렀어요', no:'항생제·사료와는 관계없어요', by:'달걀 껍데기 번호 마지막 숫자'},
+  'GAP': {kind:'친환경 인증 아님', yes:'농약 잔류량 등을 안전 기준 안으로 관리했어요', no:'농약·화학비료를 안 썼다는 뜻은 아니에요', by:'농산물우수관리(GAP) 인증'},
+  '친환경': {kind:'인증 종류 확인 필요', yes:'상품명에 "친환경"만 적혀 있어요', no:'"친환경"은 법으로 정한 인증 이름이 아니에요. 친환경 포장(비닐 줄이기 등)과도 다른 말이에요. 쇼핑몰에서 인증 마크를 확인하세요', by:'상품명'}
+};
+const SHOW = l => l === '친환경' ? '인증 종류 확인 필요' : l === 'GAP' ? 'GAP 우수관리 (친환경 인증 아님)' : l;
+const FILTERS = [['유기농',['유기농','무농약 또는 유기농']],['무농약',['무농약','무농약 또는 유기농']],['무항생제',['무항생제']],['동물복지·방사 달걀',['동물복지','방사·난각번호 1-2번']],['GAP 우수관리 (친환경 인증 아님)',['GAP']],['인증 종류 확인 필요',['친환경']]];
+const byItem = {};
+D.products.forEach((p, k) => { p.k = k; (byItem[p.i] ||= []).push(p); });
+// 쇼핑몰 조사에서 건강한 식재료 상품을 못 찾은 식재료는 보여 주지 않음
+D.items = D.items.filter(i => byItem[i.id]);
+const ITEMS = Object.fromEntries(D.items.map(i => [i.id, i]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won = n => n.toLocaleString('ko-KR') + '원';
+const per = it => it.unit === '1구' ? '1구당' : '100g당';
+const subOf = p => ITEMS[p.i].sub ? meatOf(p.n).trim() : null;
+const subRef = p => { const s = ITEMS[p.i].sub[subOf(p)] || {}; return p.f ? (s.forms || {})[p.f] || {} : s; };
+const ref = p => { const it = ITEMS[p.i]; if (it.sub) return subRef(p).mean || null; if (p.f) { const f = it.forms[p.f]; return f ? f.mean : null; } return it.mean; };
+const refN = p => { const it = ITEMS[p.i]; if (it.sub) return subRef(p).n || 0; return p.f ? (it.forms[p.f] || {}).n || 0 : it.n; };
+const meatOf = n => /한우|소고기|소다짐|청정우|우둔/.test(n) ? '소고기 ' : /한돈|돼지/.test(n) ? '돼지고기 ' : /닭/.test(n) ? '닭고기 ' : '';
+const refName = p => (subOf(p) ? subOf(p) + ' ' : '') + ITEMS[p.i].name;
+const pname = p => ITEMS[p.i].name + (p.f ? ' · ' + p.f : '');
+const qty = p => { if (!p.q) return '용량 모름'; if (ITEMS[p.i].unit === '1구') return p.q + '구'; const g = p.q < 100 ? p.q : Math.round(p.q / 10) * 10; return g >= 1000 ? (g / 1000).toFixed(g % 1000 ? 1 : 0) + 'kg' : g + 'g'; };
+const diffOf = p => { const r = ref(p); if (!p.up) return {cls:'none', txt:'비교 정보 없음', why:'용량 정보가 없어요'}; if (!r) return {cls:'none', txt:'비교 정보 없음', why: ITEMS[p.i].sub && !subOf(p) ? '상품명에 고기 종류가 없어 비교할 수 없어요' : '일반 ' + refName(p) + ' 상품이 5개보다 적어요'}; const d = p.up - r, pct = Math.round(Math.abs(d) / r * 100), nm = refName(p); if (d === 0) return {cls:'', txt:'일반과 같은 가격', long:'일반 ' + nm + '와 100g당 가격이 같아요', d, pct}; return {cls: d > 0 ? 'up' : 'down', txt: (d > 0 ? '▲' : '▼') + pct + '%', long:'일반 ' + nm + '보다 ' + per(ITEMS[p.i]) + ' ' + won(Math.abs(d)) + ' ' + (d > 0 ? '비싸요' : '저렴해요'), d, pct}; };
+const chips = (p, click) => '<div class="chips">' + p.l.map(l => click ? `<button class="chip ${l==='GAP'?'gap':l==='친환경'?'unk':''}" data-label="${esc(l)}">${esc(SHOW(l))} ⓘ</button>` : `<span class="chip ${l==='GAP'?'gap':l==='친환경'?'unk':''}">${esc(SHOW(l))}</span>`).join('') + '</div>';
+let fav; try { fav = JSON.parse(localStorage.getItem('fav-v1')) || ['i06','i34','i01']; } catch (e) { fav = ['i06','i34','i01']; }
+fav = fav.filter(id => ITEMS[id]);
+const saveFav = () => { try { localStorage.setItem('fav-v1', JSON.stringify(fav)); } catch (e) {} };
+const st = {filter:{}, more:{}, q:'', variant:'a', open:''};
+const $ = s => document.querySelector(s);
+const IMG = window.IMG || {};
+const GIMG = ['i06','i25','i30','i34','i36','i39'];
+// 흰 바탕 사진은 이미지 파일에서 여백을 잘라 정사각형으로 맞춰 둠. 통째로 보여 줄 사진만 여기에
+const FIT = new Set([]);
+const IMG_VER = '1222b'; // 사진을 바꾸면 이 값을 바꿔 예전 사진이 남지 않게 함
+const pic = (id, cls = '') => IMG[id] ? `<img class="${cls}${FIT.has(id) ? ' fit' : ''}" src="img/${IMG[id]}?v=${IMG_VER}" alt="" decoding="async" onerror="imgErr(this)">` : `<span class="${cls} ph">${esc(ITEMS[id].name[0])}</span>`;
+const ICON = {back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>', home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>'};
+const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l7-7"/></svg>';
+const head = (title, crumb, back) => { $('#hd').style.display = ''; if (!back && !crumb) { $('#hd').innerHTML = `<div class="brand"><i>${LOGO}</i>${esc(title)}</div><a class="btn homebtn" href="#search" aria-label="식재료 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a><button class="homebtn menubtn" data-menu aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`; return; } $('#hd').innerHTML = (back ? `<button class="back" aria-label="뒤로" data-back>${ICON.back}</button>` : '') + `<h1${title.length > 12 ? ' class="long"' : ''}>${crumb && crumb !== '홈' ? `<span class="crumb">${esc(crumb)}</span>` : ''}${esc(title)}</h1>` + (back ? `<a class="btn homebtn" href="#home" aria-label="홈">${ICON.home}</a>` : '') + '<button class="homebtn menubtn" data-menu aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'; };
+const tab = () => {};
+const fitPhone = () => { const z = innerWidth >= 520 ? Math.min(1, (innerHeight - 40) / 864, (innerWidth - 40) / 410) : 1; document.documentElement.style.setProperty('--z', z.toFixed(3)); };
+addEventListener('resize', fitPhone); fitPhone();
+window.imgErr = el => { if (!el.dataset.r) { el.dataset.r = 1; setTimeout(() => { el.src = el.src.split('?')[0] + '?r=' + Date.now(); }, 400); } else { el.style.visibility = 'hidden'; } };
+// 가격 소식 배너 문구: 첫 배너는 '저렴하게 구매해요', 다음 배너는 가장 저렴한 상품의 %로
+const iga = w => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >= 0 && c < 11172 && c % 28 ? '이' : '가'; };
+const bnText = (id, k) => { const nm = ITEMS[id].name, b = best(id), d = b ? diffOf(b) : {}; return k && d.d < 0 ? `건강한 ${esc(nm)}${iga(nm)}<br>${d.pct}%나 저렴해요` : `건강한 ${esc(nm)}<br>저렴하게 구매해요`; };
+const best = id => { const ps = (byItem[id] || []).filter(p => !p.f && diffOf(p).d !== undefined); return ps.sort((a, b) => a.up - b.up)[0]; };
+const cheaperCount = id => (byItem[id] || []).filter(p => !p.l.every(l => l === 'GAP') && (diffOf(p).d ?? 1) < 0).length;
+// 알림 식재료: 농약을 쓰지 않은(유기농·무농약) 저렴한 상품이 5개 이상인 식재료 중에서 열 때마다 무작위로 고름
+const NOTI_POOL = D.items.map(it => it.id).filter(id => (byItem[id] || []).filter(p => p.l.some(l => l === '유기농' || l === '무농약') && (diffOf(p).d ?? 1) < 0).length >= 5);
+const NOTI = NOTI_POOL[Math.floor(Math.random() * NOTI_POOL.length)] || 'i06';
+const badge = d => d.d === undefined ? '' : `<span class="badge ${d.cls}">${d.d < 0 ? '▼' : '▲'}${d.pct}%</span>`;
+const itemCard = id => { const it = ITEMS[id], ps = byItem[id] || [], b = best(id); return `<a class="card pcard" href="#item-${id}">${pic(id, 'thumb')}<div class="pbody"><div class="row"><span class="name">${esc(it.name)}</span>${b ? badge(diffOf(b)) : ''}</div><div class="meta">건강한 식재료 ${ps.length}개</div><div class="meta">일반 평균 ${it.mean ? per(it) + ' ' + won(it.mean) : '확인 중'}</div>${b ? `<div class="price">최저 ${per(it)} ${won(b.up)}</div>` : ''}</div></a>`; };
+const favCard = id => { const it = ITEMS[id], b = best(id); return `<a class="card fav" href="#item-${id}">${pic(id)}<div class="fb"><div class="name">${esc(it.name)}</div><div class="meta">최저 ${b ? per(it) + ' ' + won(b.up) : '-'}</div>${b ? badge(diffOf(b)) : ''}</div></a>`; };
+const searchBox = (val = '') => `<form class="search" id="sf" role="search"><input id="q" type="search" placeholder="식재료 찾기 (예: 상추)" value="${esc(val)}" autocomplete="off" aria-label="식재료 이름"><button class="main" type="submit">찾기</button></form>`;
+const groupsHtml = () => '<div class="groups">' + GROUPS.map((g, i) => `<a href="#group-${i}">${pic(GIMG[i])}${esc(g)}</a>`).join('') + '</div>';
+
+// 잠금 화면 시계: 지금 시각과 날짜를 보여 주고 1초마다 고침
+function lockClock() { const t = $('#lt'), d = $('#ld'); if (!t) return; const n = new Date(); t.textContent = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'); d.textContent = `${n.getMonth() + 1}월 ${n.getDate()}일 ${'일월화수목금토'[n.getDay()]}요일`; }
+setInterval(lockClock, 1000);
+function alertScreen() {
+  $('#hd').style.display = 'none';
+  const n = cheaperCount(NOTI), nm = ITEMS[NOTI].name;
+  $('#mn').innerHTML = `<div class="phone"><div class="time" id="lt"></div><div class="date" id="ld"></div><a class="noti" href="#home">${pic(NOTI)}<span style="flex:1"><span class="from"><span>이번 주 가격 소식</span><span>지금</span></span><b>건강한 ${esc(nm)} ${n}개가 저렴해요</b><span class="meta">눌러서 확인하기</span></span></a><p class="note" style="color:#fff;text-shadow:0 1px 8px rgb(0 0 0/.5);text-align:center;margin-top:28px">알림을 눌러 시작하세요</p></div>`;
+  lockClock();
+}
+const shead = (icon, t, sub, link) => `<div class="shead"><h2><i>${icon}</i>${esc(t)}${link || ''}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div>`;
+const IC = {leaf: LOGO, down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7l6 6 4-4 6 6"/><path d="M20 10v5h-5"/></svg>', star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>', grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'};
+const pTile = p => { const it = ITEMS[p.i], d = diffOf(p); return `<a class="tile" href="#p-${p.k}"><div class="tim">${pic(p.i)}<div class="rib">${p.l.filter(l => l !== 'GAP' && l !== '친환경').slice(0, 1).map(l => `<span class="lt">${esc(l)}</span>`).join('')}</div></div><div class="tn">${esc(pname(p))} ${qty(p)}</div><div class="tp">${won(p.pr)}${d.d !== undefined ? `<span class="pct ${d.cls}">${d.d < 0 ? '▼' : '▲'}${d.pct}%</span>` : ''}</div><div class="tm">${esc(D.malls[p.m])} · ${per(it)} ${p.up ? won(p.up) : '-'}</div></a>`; };
+const iTile = id => { const it = ITEMS[id], b = best(id), d = b ? diffOf(b) : {}; return `<a class="tile" href="#item-${id}"><div class="tim">${pic(id)}<div class="rib"></div></div><div class="tn"><b>${esc(it.name)}</b> · ${(byItem[id] || []).length}개</div><div class="tp">${b ? won(b.up) : '-'}${d.d !== undefined ? `<span class="pct ${d.cls}">${d.d < 0 ? '▼' : '▲'}${d.pct}%</span>` : ''}</div><div class="tm">${per(it)} · 일반 ${b && ref(b) ? won(ref(b)) : it.mean ? won(it.mean) : '확인 중'}</div></a>`; };
+const dealList = () => D.items.map(i => (byItem[i.id] || []).filter(p => !p.f && !p.l.every(l => l === 'GAP' || l === '친환경') && (diffOf(p).d ?? 1) < 0).sort((a, b) => diffOf(b).pct - diffOf(a).pct)[0]).filter(Boolean).sort((a, b) => diffOf(b).pct - diffOf(a).pct);
+const newsList = () => D.items.map(i => [i.id, cheaperCount(i.id)]).filter(x => x[1] >= 3).sort((a, b) => b[1] - a[1]);
+const more = h => `<a class="smore" href="#${h}">전체 보기 ›</a>`;
+const basisText = () => `쇼핑몰 6곳(${D.malls.join('·')})의<br>인증·표시 없는 일반 상품 100g당(달걀 1구당) 가격 평균<br>${D.date.slice(0,4)}년 ${+D.date.slice(5,7)}월 ${+D.date.slice(8)}일 기준`;
+
+// ── v2 부품: 안내 상자 (빈 데이터 · 오류 · 처리 완료). 모두 다음 할 일 버튼을 함께 둠
+const SI = {empty: '☆', error: '!', done: '✓'};
+const stateBox = (kind, title, desc, acts = '') => `<div class="state ${kind}" role="${kind === 'error' ? 'alert' : 'status'}"><div class="si" aria-hidden="true">${SI[kind]}</div><h3>${title}</h3><p>${desc}</p>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
+const aBtn = (href, t, main) => `<a class="btn${main ? ' main' : ''}" href="${href}">${esc(t)}</a>`;
+let toastT; const toast = t => { $('.toast') && $('.toast').remove(); const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = t; $('.app').append(el); clearTimeout(toastT); toastT = setTimeout(() => el.remove(), 2200); };
+const emptyFav = () => stateBox('empty', '자주 사는 식재료가 아직 없어요', '식재료 화면에서 「☆ 자주 사는 식재료로 저장」을 누르면 여기에 모여요', aBtn('#all', '식재료 고르러 가기', 1));
+function home() {
+  head('건강한 식재료');
+  const deals = dealList().slice(0, 12);
+  const news = newsList().slice(0, 8);
+  const bn = [[NOTI, cheaperCount(NOTI)], ...news.filter(x => x[0] !== NOTI).slice(0, 1)];
+  const banners = `<div class="banners" id="bns"><a class="bnr b0" href="#search"><div><small>쇼핑몰 6곳 한 번에</small><b>건강한 식재료,<br>비교하며 구매해요</b><span>식재료 찾기 ›</span></div>${pic('i25', 'bimg')}</a>${bn.map(([id, n], k) => `<a class="bnr b${k + 1}" href="#item-${id}"><div><small>이번 주 가격 소식</small><b>${bnText(id, k)}</b><span>보러 가기 ›</span></div>${pic(id, 'bimg')}</a>`).join('')}</div><div class="dots">${[0, ...bn].map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>`;
+  const quickHtml = `<div class="quick">${GROUPS.map((g, i) => `<a href="#group-${i}">${GIMG[i] ? pic(GIMG[i], 'qimg') : '<span class="qimg ph">…</span>'}<span>${esc(g)}</span></a>`).join('')}</div><a class="allbtn" href="#all">전체 식재료 ${D.items.length}개 모아보기 ›</a>`;
+  $('#mn').innerHTML = `<a class="sbar" href="#search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>어떤 식재료를 찾으세요?</a>${banners}${quickHtml}
+  <div id="s-fav"></div>${shead(IC.star, '자주 사는 식재료', '저장해 둔 식재료의 가장 저렴한 가격', more('fav'))}${fav.length ? `<div class="hscroll">${fav.map(iTile).join('')}</div>` : emptyFav()}
+  <div id="s-deal"></div>${shead(IC.down, '저렴하고 건강한 식재료', '일반 상품 평균보다 저렴한 유기농·무농약 상품', more('deal'))}<div class="hscroll">${deals.map(pTile).join('')}</div>
+  <div id="s-news"></div>${shead(IC.leaf, '이번 주 가격 소식', '저렴한 건강한 식재료가 많은 식재료', more('news'))}<div class="hscroll">${news.map(([id]) => iTile(id)).join('')}</div>
+  <p class="fnote" id="s-basis">일반 평균가: ${basisText()}</p><p class="ver">v2 · <a href="#alert">알림 화면</a> · <a href="#credits">사진 출처</a></p>`;
+  const bs = $('#bns'); bs.addEventListener('scroll', () => { const k = Math.round(bs.scrollLeft / bs.clientWidth); document.querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('on', j === k)); });
+}
+function listPage(kind) {
+  const T = {fav: ['자주 사는 식재료', '저장해 둔 식재료의 가장 저렴한 가격'], deal: ['저렴하고 건강한 식재료', '일반 평균보다 저렴한 상품, 많이 저렴한 순'], news: ['이번 주 가격 소식', '저렴하고 건강한 식재료가 많은 순']}[kind];
+  head(T[0], '홈', true);
+  const tiles = kind === 'fav' ? fav.map(iTile) : kind === 'deal' ? dealList().map(pTile) : newsList().map(([id, n]) => iTile(id).replace('</a>', `<div class="tm">저렴한 상품 ${n}개</div></a>`));
+  $('#mn').innerHTML = `<p class="meta">${esc(T[1])} · ${tiles.length}개</p>${tiles.length ? `<div class="tgrid">${tiles.join('')}</div>` : emptyFav()}`;
+}
+function allItems() {
+  head('전체 식재료', '', true);
+  const sect = g => { const its = D.items.filter(x => x.group === g); return `<section class="gsec" id="g-${GROUPS.indexOf(g)}"><h2>${esc(g)} <small>${its.length}개</small></h2><div class="tgrid">${its.map(x => iTile(x.id)).join('')}</div></section>`; };
+  $('#mn').innerHTML = `<label class="gsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="aq" type="search" placeholder="전체에서 찾기" aria-label="전체 식재료에서 찾기" autocomplete="off"></label><div class="gchips">${GROUPS.map((g, i) => `<button type="button" data-g="${i}">${esc(g)}</button>`).join('')}</div><p class="meta" id="an">${D.items.length}개</p><div id="al">${GROUPS.map(sect).join('')}</div>`;
+  $('#mn').querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => { const el = $('#g-' + b.dataset.g); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  $('#aq').addEventListener('input', () => { const t = $('#aq').value.trim().replace(/\s+/g, ''); if (!t) { $('#an').textContent = `${D.items.length}개`; $('#al').innerHTML = GROUPS.map(sect).join(''); return; }
+    const hits = D.items.filter(x => [x.name, ...x.alias].some(n => n.replace(/\s+/g, '').includes(t)));
+    $('#an').textContent = `찾은 식재료 ${hits.length}개`; $('#al').innerHTML = hits.length ? `<div class="tgrid">${hits.map(x => iTile(x.id)).join('')}</div>` : stateBox('empty', `"${esc($('#aq').value.trim())}"은(는) 아직 없어요`, '쇼핑몰 6곳에서 건강한 상품을 찾지 못했어요. 위 카테고리에서 비슷한 식재료를 골라 보세요'); });
+}
+function basis() {
+  head('일반 평균가 구하는 법', '홈', true);
+  const step = (n, t, d) => `<div class="card bstep"><i>${n}</i><div><b>${t}</b><p class="meta">${d}</p></div></div>`;
+  $('#mn').innerHTML = `<p class="meta">건강한 식재료가 일반 상품보다 얼마나 비싼지, 저렴한지 비교하는 기준이에요.</p><div class="list">${step(1, '일반 상품 모으기', `쇼핑몰 6곳(${D.malls.join('·')})에서 같은 식재료의 일반 상품을 모아요. 유기농·무농약 같은 인증·표시가 없는 상품이에요.`)}${step(2, '같은 단위로 바꾸기', '상품마다 용량이 달라서 100g당 가격으로 바꿔요. 달걀은 1구당 가격이에요.')}${step(3, '평균 내기', '일반 상품의 100g당 가격 평균이 일반 평균가예요. 일반 상품이 5개보다 적으면 비교하지 않아요.')}${step(4, '건강한 식재료와 비교하기', '건강한 식재료의 100g당 가격을 일반 평균가와 비교해요. <span class="pct down">▼</span>는 일반보다 저렴, <span class="pct up">▲</span>는 일반보다 비싸다는 뜻이에요.')}</div><p class="fnote">${D.date.slice(0,4)}년 ${+D.date.slice(5,7)}월 ${+D.date.slice(8)}일 기준</p>`;
+}
+function labels() {
+  head('인증·표시 뜻', '홈', true);
+  $('#mn').innerHTML = `<p class="meta">상품에 붙은 인증·표시가 무엇을 보장하는지 정리했어요.</p><div class="list">${Object.entries(LABELS).map(([l, v]) => `<div class="card"><div class="row"><b>${esc(SHOW(l))}</b><span class="meta">${esc(v.kind)}</span></div><dl><dt>보장해요</dt><dd>${esc(v.yes)}</dd><dt>보장 안 해요</dt><dd>${esc(v.no)}</dd><dt>근거</dt><dd>${esc(v.by)}</dd></dl></div>`).join('')}</div>`;
+}
+function credits() {
+  head('사진 출처', '홈', true);
+  const C = window.IMG_CREDITS || {};
+  $('#mn').innerHTML = `<p class="meta">식재료 사진은 공공누리 제1유형 공공저작물과 위키미디어 공용·플리커·rawpixel의 자유 이용 사진을 이용하였습니다.</p><div class="card"><b>알림 화면 배경 (강아지)</b><div class="meta">Viljo koirarannalla 19 · kallerna · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Viljo_koirarannalla_19.jpg" target="_blank" rel="noopener">원본</a></div></div><div class="list">${Object.entries(C).filter(([id]) => ITEMS[id]).map(([id, c]) => `<div class="card"><b>${esc(ITEMS[id].name)}</b><div class="meta">${esc(c.author)} · ${esc(c.license)}</div><a class="meta" href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.title)}</a></div>`).join('')}</div>`;
+}
+function search(q) {
+  head('식재료 찾기', '홈', true);
+  const t = (q || '').trim().replace(/\s+/g, '');
+  const hits = t ? D.items.filter(i => [i.name, ...i.alias].some(n => n.replace(/\s+/g, '').includes(t))) : [];
+  let body = searchBox(q || '');
+  if (t && !hits.length) body += `${stateBox('empty', `"${esc(q)}"은(는) 아직 없어요`, '쇼핑몰 6곳에서 건강한 상품을 찾지 못했어요. 아래 카테고리에서 비슷한 식재료를 골라 보세요')}${groupsHtml()}`;
+  else if (t) body += `<h2>찾은 식재료 <small>${hits.length}개</small></h2><div class="list">${hits.map(i => itemCard(i.id)).join('')}</div>`;
+  else body += `<h2>카테고리로 고르기</h2>${groupsHtml()}`;
+  $('#mn').innerHTML = body;
+}
+function group(i) {
+  const g = GROUPS[i]; head(g, '홈', true);
+  const items = D.items.filter(x => x.group === g);
+  $('#mn').innerHTML = `<label class="gsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="${esc(g)}에서 찾기" aria-label="${esc(g)}에서 식재료 찾기" autocomplete="off"></label><p class="meta" id="gn">${items.length}개</p><div class="list" id="gl">${items.map(x => itemCard(x.id)).join('')}</div>`;
+  const draw = () => { const t = $('#gq').value.trim().replace(/\s+/g, ''); const hits = t ? items.filter(x => [x.name, ...x.alias].some(n => n.replace(/\s+/g, '').includes(t))) : items; $('#gn').textContent = t ? `찾은 식재료 ${hits.length}개` : `${items.length}개`; if (hits.length) { $('#gl').innerHTML = hits.map(x => itemCard(x.id)).join(''); return; }
+    const other = t ? D.items.filter(x => x.group !== g && [x.name, ...x.alias].some(n => n.replace(/\s+/g, '').includes(t))) : [];
+    const gs = [...new Set(other.map(x => x.group))];
+    $('#gl').innerHTML = `${stateBox('empty', `"${esc($('#gq').value.trim())}"은(는) ${esc(g)}에 없어요`, gs.length ? `${gs.map(esc).join(', ')}에 있어요` : '다른 이름으로 찾거나 전체 식재료에서 골라 보세요', gs.length ? gs.map(x => aBtn(`#group-${GROUPS.indexOf(x)}`, `${x}로 넘어가기 ›`, 1)).join('') : aBtn('#all', '전체 식재료 보기', 1))}${other.map(x => itemCard(x.id)).join('')}`; };
+  $('#gq').addEventListener('input', draw);
+}
+const cardA = (p, it) => { const d = diffOf(p); return `<a class="card pcard" href="#p-${p.k}">${pic(p.i, 'thumb')}<div class="pbody"><div class="row"><span class="name">${esc(pname(p))}</span><span class="meta">${esc(D.malls[p.m])}</span></div><div class="row meta"><span>${qty(p)} · ${won(p.pr)}</span><span class="price" style="color:var(--ink)">${p.up ? per(it) + ' ' + won(p.up) : ''}</span></div>${chips(p)}<div class="diff ${d.cls}">${esc(d.txt)}${d.d ? `<span class="meta" style="font-weight:500"> · ${per(it)} ${won(Math.abs(d.d))}</span>` : ''}</div></div></a>`; };
+const cardB = (p, it, scale) => { const d = diffOf(p), r = ref(p); const w = p.up ? Math.min(100, p.up / scale * 100) : 0; return `<a class="card" href="#p-${p.k}"><div class="row"><span class="name">${esc(pname(p))}</span><span class="price">${p.up ? per(it) + ' ' + won(p.up) : '비교 정보 없음'}</span></div><div class="meta">${esc(D.malls[p.m])} · ${qty(p)} · ${won(p.pr)}</div>${chips(p)}${p.up && r ? `<div class="bar" aria-label="${esc(d.txt)}"><i class="${d.cls}" style="width:${w}%"></i><u style="left:${Math.min(100, r / scale * 100)}%"></u></div><div class="meta">${d.pct}% ${d.d < 0 ? '저렴' : '비쌈'}</div>` : `<div class="diff none">${esc(d.txt)}</div>`}</a>`; };
+function listHtml(it, ps, v) {
+  if (!ps.length) return stateBox('empty', '이 표시가 붙은 상품이 없어요', '다른 인증·표시를 고르거나 거르기를 풀어 보세요', '<button class="main" data-f="">거르기 풀기</button>');
+  const lim = st.more[it.id] || 30;
+  if (v === 'b') { const scale = (it.mean || Math.max(...ps.map(p => p.up || 0))) * 2; return `<p class="meta">검은 세로선이 일반 ${esc(it.name)} 평균(${it.mean ? won(it.mean) : '없음'})이에요. 막대가 선보다 짧으면 저렴해요.</p><div class="list">${ps.slice(0, lim).map(p => cardB(p, it, scale)).join('')}</div>`; }
+  if (v === 'c') return FILTERS.map(([n, ls]) => { const g = ps.filter(p => p.l.some(l => ls.includes(l))); if (!g.length) return ''; const open = st.open === n; return `<div class="sec"><h3><span>${esc(n)}</span><span class="meta">${g.length}개</span></h3>${(open ? g : g.slice(0, 1)).map(p => cardA(p, it)).join('<div style="height:8px"></div>')}${g.length > 1 ? `<p style="margin:8px 0 0"><button data-open="${esc(open ? '' : n)}">${open ? '접기' : esc(n) + ' ' + (g.length - 1) + '개 더 보기'}</button></p>` : ''}</div>`; }).join('');
+  return `<div class="list">${ps.slice(0, lim).map(p => cardA(p, it)).join('')}</div>`;
+}
+function item(id, v) {
+  const it = ITEMS[id]; if (!it) return home();
+  v = v || st.variant;
+  head(it.name, it.group, true);
+  const all = byItem[id] || [];
+  const f = st.filter[id] || '';
+  const avail = FILTERS.filter(([, ls]) => all.some(p => p.l.some(l => ls.includes(l))));
+  let ps = f ? all.filter(p => p.l.some(l => FILTERS.find(x => x[0] === f)[1].includes(l))) : all.slice();
+  ps.sort((a, b) => (a.up ?? 1e12) - (b.up ?? 1e12));
+  const lim = st.more[id] || 30, isFav = fav.includes(id);
+  $('#mn').innerHTML = `${v !== 'a' || location.hash.startsWith('#v-') ? `<div class="pick" role="group" aria-label="화면 시안">${[['a','시안 1 글'],['b','시안 2 막대'],['c','시안 3 표시별 묶음']].map(([k, n]) => `<a class="btn" href="#v-${k}" aria-current="${v===k}" style="${v===k?'background:var(--ink);color:var(--card)':''}">${n}</a>`).join('')}</div>` : ''}
+  <div class="cover">${pic(id)}<div class="cv"><b>${esc(it.name)}</b><div class="meta">건강한 식재료 ${all.length}개 · 쇼핑몰 6곳</div></div></div>
+  <div class="basis">${it.sub ? Object.entries(it.sub).map(([k, v]) => `일반 ${k} ${esc(it.name)} 평균 <b>${per(it)} ${won(v.mean)}</b> <span class="meta">(${v.n}개)</span>`).join('<br>') + `<br><span class="meta">고기 종류별로 따로 비교해요</span></div><div style="display:none">` : ''}${it.mean ? `일반 ${esc(it.name)} 평균 <b>${per(it)} ${won(it.mean)}</b>` : `<b>일반 ${esc(it.name)} 평균 확인은 아직 불가합니다</b><br>빠른 시일 내로 업데이트 하겠습니다`}<br><span class="meta">쇼핑몰 6곳 일반 상품 ${it.n}개 기준</span></div>
+  <div class="tools"><button class="star" data-fav="${id}" aria-pressed="${isFav}">${isFav ? '★ 저장됨' : '☆ 자주 사는 식재료로 저장'}</button></div>
+  ${v === 'c' ? '' : `<div class="filters" role="group" aria-label="인증·표시로 거르기"><button data-f="" aria-pressed="${!f}">전체 ${all.length}</button>${avail.map(([n]) => `<button data-f="${esc(n)}" aria-pressed="${f===n}">${esc(n)}</button>`).join('')}</div>`}
+  <h2>${per(it)} 낮은 가격 순 <small>${ps.length}개</small></h2>
+  ${listHtml(it, v === 'c' ? all.slice().sort((a, b) => (a.up ?? 1e12) - (b.up ?? 1e12)) : ps, v)}
+  ${v !== 'c' && ps.length > lim ? `<p style="text-align:center"><button data-more="${id}">더 보기 (${ps.length - lim}개 남음)</button></p>` : ''}`;
+}
+// v2: 쇼핑몰별 배송비 (유료 회원이 아닌 일반 회원, 서울, 2026-12-22 각 쇼핑몰 안내·기사 확인). D.malls 순서: 컬리·쿠팡·오아시스·롯데ON·SSG·초록마을
+const SHIP = [['3,000원', '4만원 이상 무료 (샛별배송)'], ['로켓배송', '19,800원 이상 주문 시 무료 (와우 회원은 금액 제한 없음)'], ['5,000원', '3만원 이상 무료'], ['3,000원', '4만원 이상 무료 (롯데마트 장보기)'], ['3,000원', '4만원 이상 무료 (쓱배송)'], ['3,000원', '4만원 이상 무료']];
+const shipText = m => `배송비 ${SHIP[m][0]} · ${SHIP[m][1]}`;
+function product(k) {
+  const p = D.products[k]; if (!p) return home();
+  const it = ITEMS[p.i], d = diffOf(p), r = ref(p);
+  head(pname(p), it.group + ' › ' + it.name, true);
+  $('#mn').innerHTML = `${pic(p.i, 'pimg')}<div class="row" style="margin-top:14px"><span class="name" style="font-size:var(--fs-h)">${esc(pname(p))}</span><span class="meta">${esc(D.malls[p.m])}</span></div>
+  ${chips(p, true)}
+  <p class="big ${d.cls ? 'diff ' + d.cls : ''}">${esc(d.txt)}</p><p class="meta" style="margin:0">${esc(d.long || d.why)}</p>
+  <div class="info"><div><span>가격</span><b>${won(p.pr)}</b> <span>${qty(p)}</span></div><div><span>${per(it)} 가격</span><b>${p.up ? won(p.up) : '알 수 없음'}</b></div><div class="wide"><span>일반 상품 평균가${p.f ? ' (' + esc(p.f) + ' 상품끼리)' : ''}</span><b>${r ? per(it) + ' ' + won(r) : '비교 정보 없음'}</b> <span>쇼핑몰 6곳 일반 상품 ${refN(p)}개</span></div><div class="wide"><span>${esc(D.malls[p.m])} 배송비</span><b>${SHIP[p.m][0]}</b> <span>${esc(SHIP[p.m][1])}</span></div></div>
+  ${graphHtml(p, it, d, r)}
+  <p class="note">표시를 누르면 뜻을 볼 수 있어요</p>
+  <details><summary>쇼핑몰 상품명 보기</summary><p class="meta">${esc(p.n)}</p></details>
+  <div class="cta"><button class="main" data-go="${k}">${esc(D.malls[p.m])}에서 보기</button></div>`;
+}
+function graphHtml(p, it, d, r) {
+  const ups = (byItem[p.i] || []).filter(x => x.up && (x.f || '') === (p.f || '') && subOf(x) === subOf(p)).map(x => x.up);
+  const nm = esc(refName(p));
+  if (!p.up || !ups.length) return '';
+  const hi = Math.max(...ups, r || 0), lo = Math.min(...ups, r || 1e12), span = hi - lo || 1, pos = v => ((v - lo) / span * 100).toFixed(1);
+  const msg = d.d === undefined ? '일반 평균과 비교할 수 없어요' : d.d < 0 ? `일반 ${nm}보다 ${d.pct}% 저렴해요` : `일반 ${nm}보다 ${d.pct}% 비싸요`;
+  return `<div class="graph"><h4>가격 그래프 <span class="meta">${per(it)}</span></h4><div class="msg ${d.cls}">${msg}</div>
+  <div class="track">${r ? `<span class="mk avg" style="left:${pos(r)}%"></span><span class="lb" style="left:${pos(r)}%">일반 평균</span>` : ''}<span class="mk me" style="left:${pos(p.up)}%"></span></div>
+  <div class="grows"><div><span style="color:var(--up)">▲ 가장 비싼 건강한 ${nm}</span><b>${won(Math.max(...ups))}</b></div><div><span>— 이 상품</span><b style="color:var(--g)">${won(p.up)}</b></div>${r ? `<div><span>— 일반 ${nm} 평균</span><b>${won(r)}</b></div>` : ''}<div><span style="color:var(--g)">▼ 가장 저렴한 건강한 ${nm}</span><b>${won(Math.min(...ups))}</b></div></div></div>`;
+}
+function menu() {
+  const cur = location.hash || '#home';
+  const sv = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const M = {grid: IC.grid, home: ICON.home, search: sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'), star: IC.star, down: IC.down, leaf: LOGO,
+    badge: sv('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/>'), calc: sv('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>'),
+    bell: sv('<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/>'), photo: sv('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>')};
+  const li = (h, t, ic, c) => `<a class="mi${cur === h ? ' on' : ''}" href="${h}" data-close><i class="mic ${c}">${M[ic]}</i><span>${esc(t)}</span><em>›</em></a>`;
+  const sec = (t, body) => `<div class="dgroup"><p class="dsec">${esc(t)}</p>${body}</div>`;
+  $('#sh').innerHTML = `<div class="sheet-bg drawer-bg" data-close><nav class="drawer" role="dialog" aria-modal="true" aria-label="메뉴">
+  <div class="dtop"><div class="dbrand"><i>${LOGO}</i><div><b>건강한 식재료</b><span>쇼핑몰 6곳 가격을 한 번에</span></div></div><button class="dclose" data-close aria-label="닫기">✕</button></div>
+  <div class="dquick"><a href="#home" data-close class="${cur === '#home' ? 'on' : ''}">${M.home}<span>홈</span></a><a href="#search" data-close class="${cur === '#search' ? 'on' : ''}">${M.search}<span>식재료 찾기</span></a></div>
+  ${sec('둘러보기', li('#all', '전체 식재료', 'grid', 'c7') + li('#fav', '자주 사는 식재료', 'star', 'c1') + li('#deal', '저렴하고 건강한 식재료', 'down', 'c2') + li('#news', '이번 주 가격 소식', 'leaf', 'c3'))}
+  ${sec('알아보기', li('#labels', '인증·표시 뜻', 'badge', 'c4') + li('#basis', '일반 평균가 구하는 법', 'calc', 'c5'))}
+  ${sec('더 보기', li('#alert', '가격 소식 알림 화면', 'bell', 'c6') + li('#credits', '사진 출처', 'photo', 'c7') + li('#states', '상태 화면 보기', 'bell', 'c6') + li('#ds', '디자인 시스템', 'grid', 'c7'))}
+  </nav></div>`;
+  const f = $('#sh .drawer a'); f && f.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-menu]')) menu(); });
+// 가로 목록: 마우스로 끌기 + 좌우 화살표 (마우스 쓰는 화면)
+function addArrows() {
+  document.querySelectorAll('#mn .hscroll').forEach(h => {
+    if (h.parentElement.classList.contains('hwrap')) return;
+    const w = document.createElement('div'); w.className = 'hwrap'; h.before(w); w.append(h);
+    const mk = (d, t) => { const b = document.createElement('button'); b.className = 'harr ' + d; b.type = 'button'; b.setAttribute('aria-label', t); b.innerHTML = d === 'l' ? '‹' : '›'; b.onclick = () => h.scrollBy({ left: (d === 'l' ? -1 : 1) * h.clientWidth * 0.8, behavior: 'smooth' }); w.append(b); return b; };
+    const L = mk('l', '왼쪽으로 넘기기'), R = mk('r', '오른쪽으로 넘기기');
+    const upd = () => { L.hidden = h.scrollLeft < 8; R.hidden = h.scrollLeft + h.clientWidth > h.scrollWidth - 8; };
+    h.addEventListener('scroll', upd, { passive: true }); upd();
+  });
+}
+let drag = null;
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  const el = e.target.closest('.hscroll, .banners, .filters'); if (!el) return;
+  drag = { el, x: e.clientX, left: el.scrollLeft, moved: false };
+});
+document.addEventListener('pointermove', e => {
+  if (!drag) return; const dx = e.clientX - drag.x;
+  if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; drag.el.classList.add('dragging'); }
+  if (drag.moved) { drag.el.scrollLeft = drag.left - dx; e.preventDefault(); }
+});
+document.addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (d.moved) { d.el.classList.remove('dragging'); d.el.dataset.dragged = 1; setTimeout(() => delete d.el.dataset.dragged, 0); } });
+document.addEventListener('click', e => { const el = e.target.closest('[data-dragged]'); if (el) { e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener('dragstart', e => { if (e.target.closest('.hscroll, .banners, .filters')) e.preventDefault(); });
+function closeSh() {
+  const bg = $('#sh .drawer-bg');
+  if (!bg || matchMedia('(prefers-reduced-motion: reduce)').matches) { $('#sh').innerHTML = ''; return; }
+  if (bg.classList.contains('closing')) return;
+  bg.classList.add('closing'); setTimeout(() => { if (bg.isConnected) $('#sh').innerHTML = ''; }, 220);
+}
+function sheet(html) { $('#sh').innerHTML = `<div class="sheet-bg" data-close><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`; const f = $('#sh button, #sh a'); f && f.focus(); }
+function labelSheet(l) { const v = LABELS[l]; sheet(`<h3>${esc(SHOW(l))}</h3><p class="meta">${esc(v.kind)}</p><dl><dt>보장해요</dt><dd>${esc(v.yes)}</dd><dt>보장 안 해요</dt><dd>${esc(v.no)}</dd><dt>근거</dt><dd>${esc(v.by)}</dd></dl><button style="width:100%" data-close>닫기</button>`); }
+function goSheet(k) { const p = D.products[k]; sheet(`<h3>${esc(D.malls[p.m])}로 이동할까요?</h3><div class="mini">${pic(p.i)}<div><b>${esc(pname(p))}</b><div class="meta">${won(p.pr)} · ${qty(p)}</div></div></div><p class="meta">${esc(shipText(p.m))}</p><p class="meta">실제 구매할 때는 지금과 가격·배송비가 다를 수 있어요</p><div class="acts"><button data-close>취소</button><a class="btn main" href="${esc(p.u)}" target="_blank" rel="noopener" data-went="${k}">이동</a></div>`); }
+function wentSheet(k) { const p = D.products[k]; sheet(stateBox('done', `${esc(D.malls[p.m])} 상품 페이지를 새 창에서 열었어요`, `가격은 ${D.date.slice(5,7)*1}월 ${D.date.slice(8)*1}일 조사 기준이라 쇼핑몰과 다를 수 있어요`, `<button data-close>이 상품 다시 보기</button><a class="btn main" href="#item-${p.i}" data-close>다른 상품 보기</a>`)); }
+
+const curItem = () => (location.hash.match(/^#item-(i\d+)$/) || [, 'i06'])[1];
+const curVar = () => (location.hash.match(/^#v-([abc])$/) || [, st.variant])[1];
+// 뒤로 가기 하면 보던 위치로 돌아가기: 화면별 스크롤 위치를 기억
+const scrollMem = {}; let curHash = null, navNew = false;
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) navNew = true; }, true);
+
+// ── v2: 상태 화면 보기 (빈 데이터 · 오류 · 처리 완료를 핵심 흐름 화면마다 미리 보기)
+const SCREENS = [['home', '홈'], ['find', '식재료 찾기'], ['list', '건강한 식재료 목록'], ['product', '상품 비교'], ['label', '인증·표시 설명'], ['shop', '쇼핑몰 이동 안내']];
+const KINDS = [['empty', '빈 데이터'], ['error', '오류'], ['done', '처리 완료']];
+const NA = {'label-done': '읽기만 하는 창이라 처리할 일이 없어요'};
+function states() {
+  head('상태 화면 보기', '홈', true);
+  $('#mn').innerHTML = `<p class="meta">핵심 흐름의 화면마다 데이터가 없을 때, 오류가 났을 때, 할 일을 마쳤을 때 무엇을 보여 주는지 모았어요. 누르면 그 상태로 열려요.</p><div class="list">${SCREENS.map(([sc, n]) => `<div class="card"><b>${esc(n)}</b><div class="gchips">${KINDS.map(([k, kn]) => NA[sc + '-' + k] ? `<span class="meta">${esc(kn)}: 해당 없음 (${esc(NA[sc + '-' + k])})</span>` : `<a class="btn" href="#st-${sc}-${k}">${esc(kn)}</a>`).join('')}</div></div>`).join('')}</div>`;
+}
+function stateView(sc, kind) {
+  const it = 'i06', ps = (byItem[it] || []).slice().sort((a, b) => (a.up ?? 1e12) - (b.up ?? 1e12)), k = ps[0].k;
+  const kNone = (D.products.find(p => ITEMS[p.i] && !p.up) || ps[0]).k;
+  const back = '<p style="text-align:center"><a class="btn" href="#states">상태 화면 목록</a></p>';
+  if (sc === 'home') {
+    if (kind === 'empty') { const keep = fav; fav = []; home(); fav = keep; return; }
+    if (kind === 'error') { head('건강한 식재료'); $('#mn').innerHTML = stateBox('error', '가격 정보를 불러오지 못했어요', '인터넷 연결을 확인하고 다시 시도해 주세요. 저장한 자주 사는 식재료는 그대로 있어요', aBtn('#home', '다시 시도', 1)) + back; return; }
+    home(); toast('자주 사는 식재료에 저장했어요'); return;
+  }
+  if (sc === 'find') {
+    if (kind === 'empty') { st.q = '아보카도'; search(st.q); return; }
+    if (kind === 'error') { head('식재료 찾기', '홈', true); $('#mn').innerHTML = searchBox('버섯') + stateBox('error', '찾지 못했어요', '잠시 뒤 다시 찾아 주세요. 아래 카테고리에서 바로 골라도 돼요', aBtn('#search', '다시 찾기', 1)) + groupsHtml(); return; }
+    st.q = '버섯'; search(st.q); toast(`찾은 식재료 ${document.querySelectorAll('#mn .card').length}개`); return;
+  }
+  if (sc === 'list') {
+    if (kind === 'empty') { st.filter[it] = '무항생제'; item(it); delete st.filter[it]; return; }
+    if (kind === 'error') { head(ITEMS[it].name, ITEMS[it].group, true); $('#mn').innerHTML = stateBox('error', '상품 목록을 불러오지 못했어요', '잠시 뒤 다시 시도해 주세요. 다른 식재료는 그대로 볼 수 있어요', aBtn('#item-' + it, '다시 시도', 1) + aBtn('#home', '홈으로')) + back; return; }
+    st.filter[it] = '유기농'; item(it); delete st.filter[it]; toast('유기농만 보여요'); return;
+  }
+  if (sc === 'product') {
+    if (kind === 'empty') { product(kNone); return; }
+    if (kind === 'error') { head('상품 비교', ITEMS[it].name, true); $('#mn').innerHTML = stateBox('error', '상품 정보를 불러오지 못했어요', '다시 시도하거나 목록으로 돌아가 다른 상품을 골라 주세요', aBtn('#p-' + k, '다시 시도', 1) + aBtn('#item-' + it, '목록으로')) + back; return; }
+    product(k); toast('자주 사는 식재료에 저장했어요'); return;
+  }
+  product(k);
+  const p = D.products[k];
+  if (sc === 'label') {
+    if (kind === 'empty') sheet(stateBox('empty', '이 표시는 설명을 아직 준비하지 못했어요', '쇼핑몰 상품 페이지의 인증 마크를 확인해 주세요', '<button class="main" data-close>닫기</button>'));
+    else if (kind === 'error') sheet(stateBox('error', '설명을 불러오지 못했어요', '잠시 뒤 다시 눌러 주세요. 상품 정보는 그대로 볼 수 있어요', `<button data-close>닫기</button><button class="main" data-label="${esc(p.l[0])}">다시 시도</button>`));
+    return;
+  }
+  if (kind === 'empty') sheet(stateBox('empty', '이 상품의 쇼핑몰 주소가 없어요', '같은 식재료의 다른 상품을 골라 주세요', `<a class="btn main" href="#item-${p.i}" data-close>다른 상품 보기</a>`));
+  else if (kind === 'error') sheet(stateBox('error', '쇼핑몰 페이지를 열지 못했어요', '상품이 내려갔거나 쇼핑몰이 잠시 멈췄을 수 있어요. 다시 열거나 다른 상품을 골라 주세요', `<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener" data-went="${k}">다시 열기</a><a class="btn main" href="#item-${p.i}" data-close>다른 상품 보기</a>`));
+  else wentSheet(k);
+}
+// ── v2: 디자인 시스템 화면
+function designSystem() {
+  head('디자인 시스템', '홈', true);
+  const sw = (v, n, r) => `<div class="dsw"><i style="background:var(${v})"></i><div><b>${esc(n)}</b><div class="meta">${esc(r)}</div></div></div>`;
+  const p = (byItem.i06 || []).slice().sort((a, b) => (a.up ?? 1e12) - (b.up ?? 1e12))[0];
+  $('#mn').innerHTML = `<p class="meta">모든 화면이 같은 색 · 글자 · 부품 규칙을 써요.</p>
+  <h2>색 (역할별)</h2><div class="card list">${sw('--g', '주요 행동', '주요 버튼, 고른 칩, 강조 글자')}${sw('--g2', '주요 행동 옅은 바탕', '보조 버튼, 평균가 상자, 아이콘 바탕')}${sw('--sale', '할인 · 저렴', '▼%, 저렴한 가격 소식')}${sw('--sub', '보조 글자 · 비쌈', '설명 글자, ▲%')}${sw('--warn', '경고 · 확인 필요', '오류 안내, 비교 정보 없음, 친환경 인증 아님')}${sw('--box', '바탕', '안내 상자, 검색창')}${sw('--ink', '글자', '제목과 본문')}</div>
+  <h2>글자 (4단계)</h2><div class="card"><div style="font-size:var(--fs-t);font-weight:800">제목 22 · 상추</div><div style="font-size:var(--fs-h);font-weight:800">소제목 18 · 100g당 낮은 가격 순</div><div style="font-size:var(--fs-b)">본문 15 · 일반 상추 평균 100g당 1,623원</div><div class="meta" style="font-size:var(--fs-s)">보조 12 · 쇼핑몰 6곳 일반 상품 기준</div></div>
+  <h2>부품</h2><div class="card"><p class="meta">버튼</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="main">주요 버튼</button><button>보조 버튼</button></div><p class="meta">칩 (거르기)</p><div class="filters" style="margin:0"><button aria-pressed="true">전체</button><button>유기농</button><button>무농약</button></div><p class="meta">인증·표시 · 가격 차이</p>${chips(p)}<div style="margin-top:6px"><span class="badge down">▼23%</span> <span class="badge up">▲7%</span></div><p class="meta">입력창</p><label class="gsearch" style="position:static"><input placeholder="채소에서 찾기"></label></div>
+  <p class="meta" style="margin-top:14px">UI 카드</p>${cardA(p, ITEMS.i06)}
+  <p class="meta" style="margin-top:14px">안내 상자</p>${stateBox('empty', '빈 데이터', '보여 줄 데이터가 없을 때. 다음 할 일 버튼을 둬요', '<button class="main">다음 할 일</button>')}${stateBox('error', '오류', '불러오기 · 이동에 실패했을 때. 사용자를 탓하지 않아요', '<button class="main">다시 시도</button>')}${stateBox('done', '처리 완료', '사용자가 한 일을 마쳤을 때', '<button class="main">다음 할 일</button>')}`;
+}
+function route() {
+  if (curHash !== null) scrollMem[curHash] = $('#scr').scrollTop;
+  const isNew = navNew; navNew = false; curHash = location.hash;
+  if ($('#sh .drawer-bg')) closeSh(); else $('#sh').innerHTML = '';
+  document.body.classList.remove('has-cta');
+  const h = location.hash.slice(1) || 'alert';
+  let m;
+  if (h === 'alert') alertScreen(); else if (h === 'home') home();
+  else if (h === 'search') search(st.q);
+  else if (h === 'credits') credits();
+  else if (h === 'labels') labels();
+  else if (m = h.match(/^(?:home-)?(fav|deal|news)$/)) listPage(m[1]);
+  else if (h === 'basis' || h === 'home-basis') basis();
+  else if (h === 'all') allItems();
+  else if (h === 'states') states();
+  else if (h === 'ds') designSystem();
+  else if (m = h.match(/^st-(home|find|list|product|label|shop)-(empty|error|done)$/)) stateView(m[1], m[2]);
+  else if (m = h.match(/^v-([abc])$/)) item('i06', m[1]);
+  else if (m = h.match(/^group-(\d)$/)) group(+m[1]);
+  else if (m = h.match(/^item-(i\d+)$/)) item(m[1]);
+  else if (m = h.match(/^p-(\d+)$/)) product(+m[1]);
+  else alertScreen();
+  $('#bn').style.display = 'none'; // 오른쪽 위 홈 버튼이 있어 아래 홈 버튼은 쓰지 않음
+  $('#bnh').classList.toggle('on', location.hash === '#home');
+  if ($('.cta')) document.body.classList.add('has-cta');
+  if (isNew) delete scrollMem[curHash];
+  const y = scrollMem[curHash] || 0; $('#scr').scrollTo(0, y); if (y) requestAnimationFrame(() => $('#scr').scrollTo(0, y));
+  addArrows();
+}
+document.addEventListener('submit', e => { if (e.target.id === 'sf') { e.preventDefault(); st.q = $('#q').value; if (location.hash === '#search') search(st.q); else location.hash = 'search'; } });
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-back],[data-f],[data-more],[data-fav],[data-label],[data-go],[data-went],[data-close],[data-open]');
+  if (!t) return;
+  if (t.dataset.went) { const k = t.dataset.went; setTimeout(() => wentSheet(k), 50); return; }
+  if (t.matches('[data-close]') && (e.target === t || t.tagName !== 'DIV')) { if (t.tagName !== 'A') e.preventDefault(); closeSh(); return; }
+  if (t.dataset.back !== undefined) history.length > 1 ? history.back() : (location.hash = 'home');
+  else if (t.dataset.f !== undefined) { const id = curItem(); st.filter[id] = t.dataset.f; st.more[id] = 30; item(id, curVar()); toast(t.dataset.f ? `${t.dataset.f}만 보여요` : '거르기를 풀었어요'); }
+  else if (t.dataset.open !== undefined) { st.open = t.dataset.open; item(curItem(), curVar()); }
+  else if (t.dataset.more) { st.more[t.dataset.more] = (st.more[t.dataset.more] || 30) + 30; item(t.dataset.more, curVar()); }
+  else if (t.dataset.fav) { const id = t.dataset.fav; fav = fav.includes(id) ? fav.filter(x => x !== id) : [...fav, id]; saveFav(); item(id, curVar()); toast(fav.includes(id) ? '자주 사는 식재료에 저장했어요' : '자주 사는 식재료에서 뺐어요'); }
+  else if (t.dataset.label) labelSheet(t.dataset.label);
+  else if (t.dataset.go) goSheet(t.dataset.go);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSh(); });
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
