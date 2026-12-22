@@ -354,7 +354,7 @@ function labels() {
 function credits() {
   head('사진 출처', '홈', true);
   const C = window.IMG_CREDITS || {};
-  $('#mn').innerHTML = `<p class="meta">식재료 사진은 공공누리 제1유형 공공저작물과 위키미디어 공용·플리커·rawpixel의 자유 이용 사진을 이용하였습니다.</p><div class="card"><b>알림 화면 배경 (강아지)</b><div class="meta">Viljo koirarannalla 19 · kallerna · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Viljo_koirarannalla_19.jpg" target="_blank" rel="noopener">원본</a></div></div><div class="list">${Object.entries(C).map(([id, c]) => `<div class="card"><b>${esc(ITEMS[id].name)}</b><div class="meta">${esc(c.author)} · ${esc(c.license)}</div><a class="meta" href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.title)}</a></div>`).join('')}</div>`;
+  $('#mn').innerHTML = `<p class="meta">식재료 사진은 공공누리 제1유형 공공저작물과 위키미디어 공용·플리커·rawpixel의 자유 이용 사진을 이용하였습니다.</p><div class="card"><b>알림 화면 배경 (강아지)</b><div class="meta">Viljo koirarannalla 19 · kallerna · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Viljo_koirarannalla_19.jpg" target="_blank" rel="noopener">원본</a></div></div><div class="list">${Object.entries(C).filter(([id]) => ITEMS[id]).map(([id, c]) => `<div class="card"><b>${esc(ITEMS[id].name)}</b><div class="meta">${esc(c.author)} · ${esc(c.license)}</div><a class="meta" href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.title)}</a></div>`).join('')}</div>`;
 }
 function search(q) {
   head('식재료 찾기', '홈', true);
