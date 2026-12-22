@@ -7,7 +7,7 @@
 <title>건강한 식재료 가격 비교 v1</title>
 <meta name="claude:search" content="건강한 식재료(유기농·무농약·무항생제 등)를 쇼핑몰 6곳에서 모아 일반 상품 평균가와 100g당 가격 차이를 보여 주는 휴대폰 앱 프로토타입 v1입니다. 식재료를 고르고, 인증·표시로 거르고, 상품의 가격 차이와 표시의 뜻을 확인한 뒤 쇼핑몰로 이동합니다. 초록 계열 디자인과 식재료 사진을 쓴 클릭 프로토타입입니다.">
 <style>
-:root{color-scheme:light;--bg:#e8ece9;--paper:#FFFFFF;--card:#FFFFFF;--ink:#252925;--sub:#6b706a;--line:#e6eae7;--box:#f4f6f4;--g:#145A45;--g2:#E2F1E8;--g3:#bcdccb;--sale:#F26B5B;--sale2:#fde9e6;--up:#145A45;--down:#F26B5B;--warn:#9a6a00;--sh:0 6px 20px rgb(32 70 40/.08)}
+:root{color-scheme:light;--bg:#e8ece9;--paper:#FFFFFF;--card:#FFFFFF;--ink:#252925;--sub:#6b706a;--line:#e6eae7;--box:#f4f6f4;--g:#145A45;--g2:#E2F1E8;--g3:#bcdccb;--sale:#F26B5B;--sale2:#fde9e6;--up:#6b706a;--down:#F26B5B;--warn:#9a6a00;--sh:0 6px 20px rgb(32 70 40/.08)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
 .app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--paper);display:flex;flex-direction:column}
@@ -49,7 +49,7 @@ button.chip{min-height:32px;padding:4px 12px;font-size:13px}
 .diff{margin-top:4px;font-size:14px;font-weight:700}
 .diff.up{color:var(--up)}.diff.down{color:var(--down)}.diff.none{color:var(--warn);font-weight:600}
 .badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800}
-.badge.down{background:var(--sale2);color:var(--sale)}.badge.up{background:var(--g2);color:var(--up)}
+.badge.down{background:var(--sale2);color:var(--sale)}.badge.up{background:#eef0ee;color:var(--up)}
 .hscroll{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:4px 16px 10px;scroll-snap-type:x mandatory;scroll-padding-inline:16px}
 .fav{flex:none;width:150px;scroll-snap-align:start;padding:0;overflow:hidden}
 .fav img,.fav .ph{width:100%;height:110px;object-fit:cover;display:flex;background:var(--g2)}
@@ -256,9 +256,11 @@ const LABELS = {
 };
 const SHOW = l => l === '친환경' ? '인증 종류 확인 필요' : l === 'GAP' ? 'GAP 우수관리 (친환경 인증 아님)' : l;
 const FILTERS = [['유기농',['유기농','무농약 또는 유기농']],['무농약',['무농약','무농약 또는 유기농']],['무항생제',['무항생제']],['동물복지·방사 달걀',['동물복지','방사·난각번호 1-2번']],['GAP 우수관리 (친환경 인증 아님)',['GAP']],['인증 종류 확인 필요',['친환경']]];
-const ITEMS = Object.fromEntries(D.items.map(i => [i.id, i]));
 const byItem = {};
 D.products.forEach((p, k) => { p.k = k; (byItem[p.i] ||= []).push(p); });
+// 쇼핑몰 조사에서 건강한 식재료 상품을 못 찾은 식재료는 보여 주지 않음
+D.items = D.items.filter(i => byItem[i.id]);
+const ITEMS = Object.fromEntries(D.items.map(i => [i.id, i]));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won = n => n.toLocaleString('ko-KR') + '원';
 const per = it => it.unit === '1구' ? '1구당' : '100g당';
@@ -273,6 +275,7 @@ const qty = p => { if (!p.q) return '용량 모름'; if (ITEMS[p.i].unit === '1�
 const diffOf = p => { const r = ref(p); if (!p.up) return {cls:'none', txt:'비교 정보 없음', why:'용량 정보가 없어요'}; if (!r) return {cls:'none', txt:'비교 정보 없음', why: ITEMS[p.i].sub && !subOf(p) ? '상품명에 고기 종류가 없어 비교할 수 없어요' : '일반 ' + refName(p) + ' 상품이 5개보다 적어요'}; const d = p.up - r, pct = Math.round(Math.abs(d) / r * 100), nm = refName(p); if (d === 0) return {cls:'', txt:'일반과 같은 가격', long:'일반 ' + nm + '와 100g당 가격이 같아요', d, pct}; return {cls: d > 0 ? 'up' : 'down', txt: (d > 0 ? '▲' : '▼') + pct + '%', long:'일반 ' + nm + '보다 ' + per(ITEMS[p.i]) + ' ' + won(Math.abs(d)) + ' ' + (d > 0 ? '비싸요' : '저렴해요'), d, pct}; };
 const chips = (p, click) => '<div class="chips">' + p.l.map(l => click ? `<button class="chip ${l==='GAP'?'gap':l==='친환경'?'unk':''}" data-label="${esc(l)}">${esc(SHOW(l))} ⓘ</button>` : `<span class="chip ${l==='GAP'?'gap':l==='친환경'?'unk':''}">${esc(SHOW(l))}</span>`).join('') + '</div>';
 let fav; try { fav = JSON.parse(localStorage.getItem('fav-v1')) || ['i06','i34','i01']; } catch (e) { fav = ['i06','i34','i01']; }
+fav = fav.filter(id => ITEMS[id]);
 const saveFav = () => { try { localStorage.setItem('fav-v1', JSON.stringify(fav)); } catch (e) {} };
 const st = {filter:{}, more:{}, q:'', variant:'a', open:''};
 const $ = s => document.querySelector(s);
