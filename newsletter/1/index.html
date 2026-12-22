@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <style>
-:root{--bg:#FAF8F0;--card:#FFFFFF;--g:#145A45;--g2:#E2F1E8;--sale:#F26B5B;--sale2:#FDE5E1;--ink:#252925;--sub:#6b706a;--line:#ECE8DA;--box:#F4F1E6;--fs-t:22px;--fs-h:18px;--fs-b:15px;--fs-s:12px}
+:root{--bg:#FAF8F0;--card:#FFFFFF;--g:#145A45;--g2:#E2F1E8;--sale:#E86655;--sale2:#FDE5E1;--ink:#252925;--sub:#6b706a;--line:#ECE8DA;--box:#F4F1E6;--fs-t:22px;--fs-h:18px;--fs-b:15px;--fs-s:12px}
 @font-face{font-family:Paperlogy;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2) format('woff2')}
 @font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2) format('woff2')}
 @font-face{font-family:Paperlogy;font-weight:900;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2) format('woff2')}
@@ -25,7 +25,7 @@ small{font-size:var(--fs-s);color:var(--sub)}
 .spaced{font-size:var(--fs-s);letter-spacing:.35em;margin:18px 0 6px;opacity:.85}
 .hero h1{color:#fff}
 .hero h1 .l1{display:block;font-weight:800;font-size:34px}
-.hero h1 .l2{display:block;font-weight:900;font-size:46px;margin-top:2px}
+.hero h1 .l2{display:block;font-weight:900;font-size:36px;margin-top:4px}
 .hero h1 em{font-style:normal;color:#FFD9D2}
 .hero .lead{font-size:var(--fs-b);margin:12px auto 0;max-width:290px;opacity:.92}
 .trio{display:flex;justify-content:center;margin-top:-52px;position:relative;z-index:1}
@@ -35,6 +35,7 @@ small{font-size:var(--fs-s);color:var(--sub)}
 .center{text-align:center}
 .sec{padding:28px 20px 0}
 .sec>h2{font-size:32px;color:var(--g);text-align:center;margin-bottom:6px}
+p.basis{color:var(--ink)!important;background:var(--box);border-radius:12px;padding:8px 10px;line-height:1.5}
 .sec>p.sub{text-align:center;color:var(--sub);font-size:var(--fs-s);font-weight:400;margin-bottom:16px}
 hr{border:0;border-top:1.5px solid var(--line);margin:28px 20px 0}
 /* 왜 믿을 수 있나 */
@@ -43,21 +44,24 @@ hr{border:0;border-top:1.5px solid var(--line);margin:28px 20px 0}
 .why i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--g2);color:var(--g);margin:0 auto 8px}
 .why svg{width:22px;height:22px}
 /* 대표 상품 */
-.feat{background:var(--card);border-radius:28px;padding:22px 18px 20px;text-align:center;box-shadow:0 8px 24px rgb(20 90 69/.08)}
-.fpic{position:relative;width:170px;height:150px;margin:0 auto 6px}
+.feat{background:var(--card);border-radius:28px;padding:16px 18px 16px;text-align:center;box-shadow:0 8px 24px rgb(20 90 69/.08)}
+.fpic{position:relative;width:136px;height:120px;margin:0 auto 4px}
 .blob{position:absolute;inset:6px 0 0;background:var(--sale2);border-radius:60% 40% 55% 45% / 50% 60% 40% 50%}
-.fpic img{position:relative;width:140px;height:140px;border-radius:50%;object-fit:cover;margin-top:4px;border:5px solid #fff}
+.fpic img{position:relative;width:112px;height:112px;border-radius:50%;object-fit:cover;margin-top:4px;border:5px solid #fff}
 .kick{font-size:var(--fs-s);font-weight:700;color:var(--sale);letter-spacing:.05em}
 .feat h3{font-size:var(--fs-t);margin:2px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chips.c{justify-content:center}
 .chip{font-size:var(--fs-s);background:var(--g2);color:var(--g);border-radius:99px;padding:2px 9px;font-weight:700}
 .chip.gap{background:#EEF0EE;color:var(--sub)}
-.pct{font-family:Montserrat,Pretendard,sans-serif;font-weight:800;letter-spacing:-2px;font-size:60px;line-height:1;color:var(--sale);margin-top:10px}
+.pct{color:var(--sale);margin-top:10px;line-height:1}
+.pct .pl{display:block;font-size:var(--fs-s);font-weight:700;margin-bottom:2px}
+.pct .num{font-size:60px;letter-spacing:-2px}
+.pct .ps{font-size:26px;font-weight:800;margin-left:4px}
 .up{font-size:var(--fs-h);font-weight:800}
 .cmp{margin-top:6px}
 .cmp b{color:var(--sale)}
-.mall{background:var(--box);border-radius:14px;padding:10px 12px;margin-top:12px;font-size:var(--fs-b)}
+.mall{background:var(--box);border-radius:14px;padding:8px 12px;margin-top:10px;font-size:var(--fs-b)}
 .go{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:99px;padding:13px;margin-top:12px;background:var(--g);color:#fff}
 /* 2열 상품 */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -67,10 +71,13 @@ hr{border:0;border-top:1.5px solid var(--line);margin:28px 20px 0}
 .t1 .tpic{background:var(--g2)}.t2 .tpic{background:var(--sale2)}
 .tpic img{width:78%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff}
 .tile h3{font-size:var(--fs-h);margin-bottom:4px}
-.pct.s{font-size:34px;letter-spacing:-1px;margin-top:6px}
+.pct.s{margin-top:6px}
+.pct.s .num{font-size:34px;letter-spacing:-1px}
+.pct.s .ps{font-size:16px;margin-left:2px}
 .up.s{font-size:var(--fs-b)}
-.cmp.s{font-size:var(--fs-s)}
-.mall.s{font-size:var(--fs-s);padding:8px;margin-top:8px;flex:1}
+.cmp.s{font-size:13px}
+.mall.s{font-size:13px;padding:8px;margin-top:8px;flex:1;line-height:1.45}
+.mall.s small{font-size:12px;display:block;margin-top:2px}
 .go.sm{font-size:var(--fs-s);padding:10px 4px;margin-top:8px}
 /* 인증 뜻 */
 .gloss{list-style:none;background:var(--card);border-radius:22px;padding:6px 16px}
@@ -90,12 +97,12 @@ footer .brand{margin-bottom:6px}
 </style></head>
 <body><div class="wrap">
 <header class="hero">
-  <span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l7-7"/></svg>건강한 식재료 가격 소식</span>
+  <span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l7-7"/></svg>이번 주 건강한 장보기</span>
   <p class="spaced">1호 · 12월 넷째 주</p>
-  <h1 class="disp"><span class="l1">건강한 식재료</span><span class="l2">최대 <em class="num">74%</em> 저렴</span></h1>
+  <h1 class="disp"><span class="l1">건강한 식재료,</span><span class="l2">최대 <em class="num">74%</em> 더 저렴하게</span></h1>
   <p class="lead">쇼핑몰 6곳 일반 상품 평균보다 저렴한 건강한 식재료 5가지를 골랐어요</p>
 </header>
-<div class="trio"><img src="../../v1/img/i34.jpg" alt=""><img src="../../v1/img/i66.jpg" alt=""><img src="../../v1/img/i90.jpg" alt=""></div>
+<div class="trio"><img src="egg.jpg" alt=""><img src="../../v1/img/i66.jpg" alt=""><img src="../../v1/img/i38.jpg" alt=""></div>
 
 <section class="sec">
   <h2 class="disp">이렇게 비교했어요</h2>
@@ -108,68 +115,69 @@ footer .brand{margin-bottom:6px}
 </section>
 <hr>
 <section class="sec">
-  <h2 class="disp">이번 주 골라 봤어요</h2>
-  <p class="sub">달걀은 1구당 가격이에요</p>
+  <h2 class="disp">이번 주 추천 식재료</h2>
+  <p class="sub basis">상품 가격만 비교했어요 · 배송비는 따로 들어요<br>100g당 가격 기준 (달걀은 1구당)</p>
   <article class="feat">
   <div class="fpic"><span class="blob"></span><img src="../../v1/img/i66.jpg" alt=""></div>
-  <p class="kick">이번 주 가장 크게 저렴해요</p>
+  <p class="kick">이번 주 가격 차이 1위</p>
   <h3>쌈채소</h3><div class="chips c"><span class="chip">무농약</span></div>
-  <p class="pct">▼74%</p>
+  <p class="pct"><span class="pl">평균보다</span><span class="num">74%</span><span class="ps">저렴</span></p>
   <p class="up">100g당 520원</p>
   <p class="cmp"><span class="nw">일반 쌈채소 평균</span> <span class="nw">100g당 2,020원보다</span><br><b>1,500원 저렴해요</b></p>
   <p class="mall"><b>오아시스</b> 3,120원 · 600g<br><small>배송비 5,000원 · 3만원 이상 무료</small></p>
   <a class="go" href="https://www.oasis.co.kr/product/detail/74084?categoryId=" target="_blank" rel="noopener" data-goatcounter-click="nl1-i66" data-goatcounter-title="쌈채소 오아시스">오아시스에서 보기</a>
 </article>
   <div class="grid"><article class="tile t1">
-  <div class="tpic"><img src="../../v1/img/i34.jpg" alt=""></div>
+  <div class="tpic"><img src="egg.jpg" alt=""></div>
   <h3>달걀</h3><div class="chips c"><span class="chip">무항생제</span><span class="chip">방사 1번</span></div>
-  <p class="pct s">▼59%</p>
+  <p class="pct s"><span class="pl">평균보다</span><span class="num">59%</span><span class="ps">저렴</span></p>
   <p class="up s">1구당 189원</p>
   <p class="cmp s"><span class="nw">일반 1구당 456원</span><br><b>267원 저렴</b></p>
-  <p class="mall s"><b>롯데ON</b> 11,320원<br>60구</p>
+  <p class="mall s"><b>롯데ON</b> 11,320원<br>60구<small>배송비 3,000원<br>4만원 이상 무료</small></p>
   <a class="go sm" href="https://www.lotteon.com/p/product/LO2834578049" target="_blank" rel="noopener" data-goatcounter-click="nl1-i34" data-goatcounter-title="달걀 롯데ON">롯데ON에서 보기</a>
 </article><article class="tile t2">
   <div class="tpic"><img src="../../v1/img/i18.jpg" alt=""></div>
   <h3>새송이버섯</h3><div class="chips c"><span class="chip">무농약</span><span class="chip gap">GAP 우수관리</span></div>
-  <p class="pct s">▼47%</p>
+  <p class="pct s"><span class="pl">평균보다</span><span class="num">47%</span><span class="ps">저렴</span></p>
   <p class="up s">100g당 360원</p>
   <p class="cmp s"><span class="nw">일반 100g당 682원</span><br><b>322원 저렴</b></p>
-  <p class="mall s"><b>오아시스</b> 1,080원<br>300g</p>
+  <p class="mall s"><b>오아시스</b> 1,080원<br>300g<small>배송비 5,000원<br>3만원 이상 무료</small></p>
   <a class="go sm" href="https://www.oasis.co.kr/product/detail/123323?categoryId=" target="_blank" rel="noopener" data-goatcounter-click="nl1-i18" data-goatcounter-title="새송이버섯 오아시스">오아시스에서 보기</a>
 </article><article class="tile t2">
-  <div class="tpic"><img src="../../v1/img/i90.jpg" alt=""></div>
-  <h3>돼지 앞다리살</h3><div class="chips c"><span class="chip">무항생제</span></div>
-  <p class="pct s">▼45%</p>
-  <p class="up s">100g당 1,483원</p>
-  <p class="cmp s"><span class="nw">일반 100g당 2,708원</span><br><b>1,225원 저렴</b></p>
-  <p class="mall s"><b>오아시스</b> 8,900원<br>600g</p>
-  <a class="go sm" href="https://www.oasis.co.kr/product/detail/134933?categoryId=" target="_blank" rel="noopener" data-goatcounter-click="nl1-i90" data-goatcounter-title="돼지 앞다리살 오아시스">오아시스에서 보기</a>
+  <div class="tpic"><img src="../../v1/img/i38.jpg" alt=""></div>
+  <h3>소고기 국거리</h3><div class="chips c"><span class="chip">유기농</span></div>
+  <p class="pct s"><span class="pl">평균보다</span><span class="num">31%</span><span class="ps">저렴</span></p>
+  <p class="up s">100g당 3,947원</p>
+  <p class="cmp s"><span class="nw">일반 100g당 5,723원</span><br><b>1,776원 저렴</b></p>
+  <p class="mall s"><b>오아시스</b> 11,840원<br>300g<small>배송비 5,000원<br>3만원 이상 무료</small></p>
+  <a class="go sm" href="https://www.oasis.co.kr/product/detail/112811?categoryId=" target="_blank" rel="noopener" data-goatcounter-click="nl1-i38" data-goatcounter-title="소고기 국거리 오아시스">오아시스에서 보기</a>
 </article><article class="tile t1">
   <div class="tpic"><img src="../../v1/img/i39.jpg" alt=""></div>
   <h3>두부</h3><div class="chips c"><span class="chip">무농약</span></div>
-  <p class="pct s">▼53%</p>
+  <p class="pct s"><span class="pl">평균보다</span><span class="num">53%</span><span class="ps">저렴</span></p>
   <p class="up s">100g당 338원</p>
   <p class="cmp s"><span class="nw">일반 100g당 725원</span><br><b>387원 저렴</b></p>
-  <p class="mall s"><b>오아시스</b> 1,350원<br>400g</p>
+  <p class="mall s"><b>오아시스</b> 1,350원<br>400g<small>배송비 5,000원<br>3만원 이상 무료</small></p>
   <a class="go sm" href="https://www.oasis.co.kr/product/detail/131710?categoryId=" target="_blank" rel="noopener" data-goatcounter-click="nl1-i39" data-goatcounter-title="두부 오아시스">오아시스에서 보기</a>
 </article></div>
 </section>
 <hr>
 <section class="sec">
-  <h2 class="disp">표시는 이런 뜻이에요</h2>
+  <h2 class="disp">인증 마크, 어떤 뜻일까요?</h2>
   <p class="sub">GAP 우수관리는 친환경 인증이 아니에요</p>
-  <ul class="gloss"><li><b>무농약</b><span>합성농약을 안 썼어요</span></li><li><b>무항생제</b><span>항생제 없는 사료로 길렀어요</span></li><li><b>방사 1번</b><span>1번 방사, 2번 축사 안 바닥에서 길렀어요</span></li><li><b>GAP 우수관리</b><span>농약 잔류량 등을 기준 안으로 관리했어요. 친환경 인증은 아니에요</span></li></ul>
+  <ul class="gloss"><li><b>유기농</b><span>합성농약·화학비료를 안 썼어요</span></li><li><b>무농약</b><span>합성농약을 안 썼어요</span></li><li><b>무항생제</b><span>항생제 없는 사료로 길렀어요</span></li><li><b>방사 1번</b><span>1번 방사, 2번 축사 안 바닥에서 길렀어요</span></li><li><b>GAP 우수관리</b><span>농약 잔류량 등을 기준 안으로 관리했어요. 친환경 인증은 아니에요</span></li></ul>
 </section>
 
 <section class="ask">
-  <h2 class="disp">30초만 알려 주세요</h2>
+  <h2 class="disp">이번 소식, 어떠셨나요?</h2>
   <p>눈에 띈 식재료가 있었는지, 가격 비교가 도움이 됐는지 세 가지만 물어볼게요</p>
-  <a class="go" id="form" href="https://docs.google.com/forms/d/e/1FAIpQLScRR0z3Xg9PWPTOTCpkNlp9CudFfBx6bEqOuUmWv9PgiUnWgQ/viewform" target="_blank" rel="noopener" data-goatcounter-click="nl1-form">짧은 질문에 답하기</a>
+  <a class="go" id="form" href="https://docs.google.com/forms/d/e/1FAIpQLScRR0z3Xg9PWPTOTCpkNlp9CudFfBx6bEqOuUmWv9PgiUnWgQ/viewform" target="_blank" rel="noopener" data-goatcounter-click="nl1-form">30초 설문 참여하기</a>
   <br><a class="app" href="../../" data-goatcounter-click="nl1-app">다른 식재료도 비교해 보기 ›</a>
 </section>
 <footer>
   <p>가격은 2026년 12월 21일 컬리·쿠팡·오아시스·롯데ON·SSG·초록마을에서 조사했어요. 지금 쇼핑몰 가격·배송비와 다를 수 있어요.</p>
   <p>일반 평균은 인증·표시가 없는 같은 식재료 상품을 쇼핑몰 6곳에서 모아 100g당(달걀은 1구당) 가격으로 바꿔 평균 낸 값이에요.</p>
+  <p>사진: 위키미디어 공용 Leo219(CC BY-SA 4.0), wizdata(CC0), Michael C. Berch(CC BY-SA 2.5), 진성다이어리(CC BY 4.0) · 한국농수산식품유통공사(공공누리 제1유형)</p>
   <p>이 소식은 받겠다고 하신 분께만 보내요. 그만 받고 싶으면 보낸 사람에게 말씀해 주세요.</p>
 </footer>
 </div>
