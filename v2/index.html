@@ -249,14 +249,14 @@ img.fit{object-fit:contain!important;background:#fff;padding:4px;box-sizing:bord
 .dds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 4px}
 .dd{display:block;font-size:var(--fs-s);color:var(--sub);font-weight:600}
 .dd select{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:46px;margin-top:4px;padding:0 34px 0 14px;font:inherit;font-size:var(--fs-b);font-weight:600;color:var(--ink);text-overflow:ellipsis;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23145A45' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px}
+.lowrow{margin:10px 0 0}
+.lowb{min-height:36px;padding:6px 14px;border-radius:99px;font-size:var(--fs-s);font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:none}
+.lowb b{color:var(--sale)}.lowb[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}.lowb[aria-pressed=true] b{color:#fff}.lowb:disabled{opacity:.45}
 .dd select.on{background-color:var(--g2);border-color:var(--g3);color:var(--g)}
 .dd select:focus-visible{outline:3px solid #7cc47f;outline-offset:2px}
 .glab{margin:14px 0 6px;font-size:var(--fs-s);font-weight:700;color:var(--sub)}.glab+.gchips{margin-top:0}
 .gchips a{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-height:36px;padding:6px 14px;font-size:var(--fs-s);font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
-.gchips a[aria-current=true]{background:var(--g);color:#fff;border-color:var(--g)}
-.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.mgrid a{display:block;padding:14px 8px;border-radius:16px;background:var(--g2);color:var(--g);text-decoration:none;text-align:center}
-.mgrid b{display:block;font-size:var(--fs-b)}.mgrid span{font-size:var(--fs-s);color:var(--sub)}
+.gchips button[aria-pressed=true],.gchips a[aria-current=true]{background:var(--g);color:#fff;border-color:var(--g)}
 #mn .card .gchips .btn{min-height:36px;padding:6px 14px;font-size:var(--fs-s);font-weight:600}
 </style>
 </head>
@@ -311,17 +311,17 @@ const chips = (p, click) => '<div class="chips">' + p.l.map(l => click ? `<butto
 let fav; try { fav = JSON.parse(localStorage.getItem('fav-v1')) || ['i06','i34','i01']; } catch (e) { fav = ['i06','i34','i01']; }
 fav = fav.filter(id => ITEMS[id]);
 const saveFav = () => { try { localStorage.setItem('fav-v1', JSON.stringify(fav)); } catch (e) {} };
-const st = {filter:{}, mall:{}, more:{}, q:'', variant:'a', open:''};
+const st = {filter:{}, mall:{}, more:{}, cat:'', low:false, lowI:{}, q:'', variant:'a', open:''};
 const $ = s => document.querySelector(s);
 const IMG = window.IMG || {};
 const GIMG = ['i06','i25','i30','i34','i36','i39'];
 // 흰 바탕 사진은 이미지 파일에서 여백을 잘라 정사각형으로 맞춰 둠. 통째로 보여 줄 사진만 여기에
 const FIT = new Set([]);
-const IMG_VER = '1222b'; // 사진을 바꾸면 이 값을 바꿔 예전 사진이 남지 않게 함
+const IMG_VER = '1223a'; // 사진을 바꾸면 이 값을 바꿔 예전 사진이 남지 않게 함
 const pic = (id, cls = '') => IMG[id] ? `<img class="${cls}${FIT.has(id) ? ' fit' : ''}" src="img/${IMG[id]}?v=${IMG_VER}" alt="" decoding="async" onerror="imgErr(this)">` : `<span class="${cls} ph">${esc(ITEMS[id].name[0])}</span>`;
 const ICON = {back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>', home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>'};
 const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l7-7"/></svg>';
-const head = (title, crumb, back) => { $('#hd').style.display = ''; if (!back && !crumb) { $('#hd').innerHTML = `<div class="brand"><i>${LOGO}</i>${esc(title)}</div><a class="btn homebtn" href="#search" aria-label="식재료 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a><button class="homebtn menubtn" data-menu aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`; return; } $('#hd').innerHTML = (back ? `<button class="back" aria-label="뒤로" data-back>${ICON.back}</button>` : '') + `<h1${title.length > 12 ? ' class="long"' : ''}>${crumb && crumb !== '홈' ? `<span class="crumb">${esc(crumb)}</span>` : ''}${esc(title)}</h1>` + (back ? `<a class="btn homebtn" href="#home" aria-label="홈">${ICON.home}</a>` : '') + '<button class="homebtn menubtn" data-menu aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'; };
+const head = (title, crumb, back) => { $('#hd').style.display = ''; if (!back && !crumb) { $('#hd').innerHTML = `<div class="brand"><i>${LOGO}</i>${esc(title)}</div><button class="homebtn menubtn" data-menu aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`; return; } $('#hd').innerHTML = (back ? `<button class="back" aria-label="뒤로" data-back>${ICON.back}</button>` : '') + `<h1${title.length > 12 ? ' class="long"' : ''}>${crumb && crumb !== '홈' ? `<span class="crumb">${esc(crumb)}</span>` : ''}${esc(title)}</h1>` + (back ? `<a class="btn homebtn" href="#home" aria-label="홈">${ICON.home}</a>` : '') + '<button class="homebtn menubtn" data-menu aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'; };
 const tab = () => {};
 const fitPhone = () => { const z = innerWidth >= 520 ? Math.min(1, (innerHeight - 40) / 864, (innerWidth - 40) / 410) : 1; document.documentElement.style.setProperty('--z', z.toFixed(3)); };
 addEventListener('resize', fitPhone); fitPhone();
@@ -333,9 +333,18 @@ const best = id => { const ps = (byItem[id] || []).filter(p => !p.f && diffOf(p)
 // 쇼핑몰별: 그 쇼핑몰 상품만으로 최저가를 고름. m이 빈 값이면 전체
 const inMall = (id, m) => (byItem[id] || []).filter(p => m === '' || p.m === +m);
 const bestIn = (id, m) => { const ps = inMall(id, m).filter(p => p.up).sort((a, b) => a.up - b.up); return ps.find(p => !p.f && diffOf(p).d !== undefined) || ps[0]; };
-const mallN = D.malls.map((_, m) => D.products.filter(p => p.m === m && ITEMS[p.i]).length);
 const itemsIn = m => D.items.filter(i => inMall(i.id, m).length);
-const mallChips = (m, h) => `<p class="glab">쇼핑몰</p><div class="gchips" role="group" aria-label="쇼핑몰로 고르기"><a href="#${h}" aria-current="${m === ''}">전체</a>${D.malls.map((n, k) => `<a href="#${h}-m${k}" aria-current="${m === k}">${esc(n)}</a>`).join('')}</div>`;
+// 전체 식재료·카테고리 화면의 드롭다운 두 개. c: 고른 카테고리 번호('' = 전체). 칸마다 식재료 수를 보여 주고 0개는 고를 수 없게 함
+const LOW = 30; // 「많이 저렴한 것만」의 기준: 일반 평균보다 30% 이상 저렴
+const isLow = p => { const d = p ? diffOf(p) : {}; return d.d < 0 && d.pct >= LOW; };
+const lowItem = (id, m) => isLow(m === '' ? best(id) : bestIn(id, m));
+const lowBtn = (on, n) => `<div class="lowrow"><button type="button" class="lowb" data-low aria-pressed="${on}"${n || on ? '' : ' disabled'}><b>▼${LOW}%</b> 이상 저렴한 것만 (${n})</button></div>`;
+// 식재료 목록: 쇼핑몰·카테고리로 고르고, 많이 저렴한 것만 볼 때는 많이 저렴한 순으로
+const pickItems = (m, c, low = st.low) => { const L = (m === '' ? D.items : itemsIn(m)).filter(x => (c === '' || x.group === GROUPS[c]) && (!low || lowItem(x.id, m))); const P = x => diffOf(m === '' ? best(x.id) : bestIn(x.id, m)).pct; return low ? L.sort((a, b) => P(b) - P(a)) : L; };
+const missBox = (q, t, where) => D.items.some(x => [x.name, ...x.alias].some(n => n.replace(/\s+/g, '').includes(t))) ? stateBox('empty', '조건에 맞는 식재료가 없어요', '쇼핑몰·카테고리를 바꾸거나 거르기를 풀어 보세요') : stateBox('empty', `"${esc(q)}"은(는) 아직 없어요`, where + '에서 건강한 상품을 찾지 못했어요. 다른 이름으로 찾아 보세요');
+const pickSel = (m, c) => { const cnt = (k, g) => pickItems(k, g).length;
+  const o = (v, n, k, on) => `<option value="${v}"${on ? ' selected' : ''}${!k && !on ? ' disabled' : ''}>${esc(n)} (${k})</option>`;
+  return `<div class="dds"><label class="dd">쇼핑몰<select autocomplete="off" data-pick="m"${m === '' ? '' : ' class="on"'}>${o('', '전체', cnt('', c), m === '')}${D.malls.map((n, k) => o(k, n, cnt(k, c), m === k)).join('')}</select></label><label class="dd">카테고리<select autocomplete="off" data-pick="c"${c === '' ? '' : ' class="on"'}>${o('', '전체', cnt(m, ''), c === '')}${GROUPS.map((n, g) => o(g, n, cnt(m, g), c === g)).join('')}</select></label></div>${lowBtn(st.low, pickItems(m, c, true).length)}`; };
 const cheaperCount = id => (byItem[id] || []).filter(p => !p.l.every(l => l === 'GAP') && (diffOf(p).d ?? 1) < 0).length;
 // 알림 식재료: 농약을 쓰지 않은(유기농·무농약) 저렴한 상품이 5개 이상인 식재료 중에서 열 때마다 무작위로 고름
 const NOTI_POOL = D.items.map(it => it.id).filter(id => (byItem[id] || []).filter(p => p.l.some(l => l === '유기농' || l === '무농약') && (diffOf(p).d ?? 1) < 0).length >= 5);
@@ -378,7 +387,7 @@ function home() {
   const banners = `<div class="banners" id="bns"><a class="bnr b0" href="#search"><div><small>쇼핑몰 6곳 한 번에</small><b>건강한 식재료,<br>비교하며 구매해요</b><span>식재료 찾기 ›</span></div>${pic('i25', 'bimg')}</a>${bn.map(([id, n], k) => `<a class="bnr b${k + 1}" href="#item-${id}"><div><small>이번 주 가격 소식</small><b>${bnText(id, k)}</b><span>보러 가기 ›</span></div>${pic(id, 'bimg')}</a>`).join('')}</div><div class="dots">${[0, ...bn].map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>`;
   const quickHtml = `<div class="quick">${GROUPS.map((g, i) => `<a href="#group-${i}">${GIMG[i] ? pic(GIMG[i], 'qimg') : '<span class="qimg ph">…</span>'}<span>${esc(g)}</span></a>`).join('')}</div><a class="allbtn" href="#all">전체 식재료 ${D.items.length}개 모아보기 ›</a>`;
   $('#mn').innerHTML = `<a class="sbar" href="#search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>어떤 식재료를 찾으세요?</a>${banners}${quickHtml}
-  <div id="s-mall"></div>${shead(IC.grid, '쇼핑몰별로 보기', '자주 쓰는 쇼핑몰의 상품만 모아 봐요')}<div class="mgrid">${D.malls.map((n, m) => `<a href="#all-m${m}"><b>${esc(n)}</b><span>${mallN[m].toLocaleString('ko-KR')}개</span></a>`).join('')}</div>
+  <div id="s-mall"></div>${shead(IC.grid, '쇼핑몰별로 보기', '자주 쓰는 쇼핑몰의 상품만 모아 봐요')}<div class="gchips" role="group" aria-label="쇼핑몰로 고르기"><a href="#all" aria-current="true">전체</a>${D.malls.map((n, m) => `<a href="#all-m${m}">${esc(n)}</a>`).join('')}</div>
   <div id="s-fav"></div>${shead(IC.star, '자주 사는 식재료', '저장해 둔 식재료의 가장 저렴한 가격', more('fav'))}${fav.length ? `<div class="hscroll">${fav.map(x => iTile(x)).join('')}</div>` : emptyFav()}
   <div id="s-deal"></div>${shead(IC.down, '저렴하고 건강한 식재료', '일반 상품 평균보다 저렴한 유기농·무농약 상품', more('deal'))}<div class="hscroll">${deals.map(pTile).join('')}</div>
   <div id="s-news"></div>${shead(IC.leaf, '이번 주 가격 소식', '저렴한 건강한 식재료가 많은 식재료', more('news'))}<div class="hscroll">${news.map(([id]) => iTile(id)).join('')}</div>
@@ -393,13 +402,12 @@ function listPage(kind) {
 }
 function allItems(m = '') {
   head(m === '' ? '전체 식재료' : D.malls[m] + ' 식재료', '', true);
-  const ALL = m === '' ? D.items : itemsIn(m), GS = GROUPS.filter(g => ALL.some(x => x.group === g)), total = `${ALL.length}개`;
+  const c = st.cat, ALL = pickItems(m, c), GS = GROUPS.filter(g => ALL.some(x => x.group === g)), total = `${ALL.length}개`;
   const sect = g => { const its = ALL.filter(x => x.group === g); return `<section class="gsec" id="g-${GROUPS.indexOf(g)}"><h2>${esc(g)} <small>${its.length}개</small></h2><div class="tgrid">${its.map(x => iTile(x.id, m)).join('')}</div></section>`; };
-  $('#mn').innerHTML = `<label class="gsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="aq" type="search" placeholder="전체에서 찾기" aria-label="전체 식재료에서 찾기" autocomplete="off"></label>${mallChips(m, 'all')}<p class="glab">카테고리</p><div class="gchips">${GS.map(g => `<button type="button" data-g="${GROUPS.indexOf(g)}">${esc(g)}</button>`).join('')}</div><p class="meta" id="an">${total}</p><div id="al">${GS.map(sect).join('')}</div>`;
-  $('#mn').querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => { const el = $('#g-' + b.dataset.g); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  $('#mn').innerHTML = `<label class="gsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="aq" type="search" placeholder="전체에서 찾기" aria-label="전체 식재료에서 찾기" autocomplete="off"></label>${pickSel(m, c)}<p class="meta" id="an">${total}</p><div id="al">${GS.map(sect).join('')}</div>`;
   $('#aq').addEventListener('input', () => { const t = $('#aq').value.trim().replace(/\s+/g, ''); if (!t) { $('#an').textContent = total; $('#al').innerHTML = GS.map(sect).join(''); return; }
     const hits = ALL.filter(x => [x.name, ...x.alias].some(n => n.replace(/\s+/g, '').includes(t)));
-    $('#an').textContent = `찾은 식재료 ${hits.length}개`; $('#al').innerHTML = hits.length ? `<div class="tgrid">${hits.map(x => iTile(x.id, m)).join('')}</div>` : stateBox('empty', `"${esc($('#aq').value.trim())}"은(는) 아직 없어요`, (m === '' ? '쇼핑몰 6곳' : D.malls[m]) + '에서 건강한 상품을 찾지 못했어요. 위 카테고리에서 비슷한 식재료를 골라 보세요'); });
+    $('#an').textContent = `찾은 식재료 ${hits.length}개`; $('#al').innerHTML = hits.length ? `<div class="tgrid">${hits.map(x => iTile(x.id, m)).join('')}</div>` : missBox($('#aq').value.trim(), t, m === '' ? '쇼핑몰 6곳' : D.malls[m]); });
 }
 function basis() {
   head('일반 평균가 구하는 법', '홈', true);
@@ -415,6 +423,12 @@ function credits() {
   const C = window.IMG_CREDITS || {};
   $('#mn').innerHTML = `<p class="meta">식재료 사진은 공공누리 제1유형 공공저작물과 위키미디어 공용·플리커·rawpixel의 자유 이용 사진을 이용하였습니다.</p><div class="card"><b>알림 화면 배경 (강아지)</b><div class="meta">Viljo koirarannalla 19 · kallerna · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Viljo_koirarannalla_19.jpg" target="_blank" rel="noopener">원본</a></div></div><div class="list">${Object.entries(C).filter(([id]) => ITEMS[id]).map(([id, c]) => `<div class="card"><b>${esc(ITEMS[id].name)}</b><div class="meta">${esc(c.author)} · ${esc(c.license)}</div><a class="meta" href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.title)}</a></div>`).join('')}</div>`;
 }
+// 찾기 화면의 추천: 일반 평균보다 저렴한 인증 상품을 식재료마다 하나씩 골라 섞음. 새로 들어올 때마다 바뀌고, 상품을 보고 뒤로 오면 그대로
+const recPool = m => D.items.map(i => inMall(i.id, m).filter(p => !p.f && !p.l.every(l => l === 'GAP' || l === '친환경') && (diffOf(p).d ?? 1) < 0 && diffOf(p).pct >= 1).sort((a, b) => a.up - b.up)[0]).filter(Boolean);
+const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const newRec = () => { st.rec = { all: mix(recPool('')).slice(0, 8), malls: D.malls.map((_, k) => mix(recPool(k)).slice(0, 8)), m: 0 }; };
+const recMall = () => `<div class="gchips" role="group" aria-label="추천을 볼 쇼핑몰">${D.malls.map((n, k) => `<button type="button" data-rec="${k}" aria-pressed="${st.rec.m === k}">${esc(n)}</button>`).join('')}</div>${st.rec.malls[st.rec.m].length ? `<div class="hscroll">${st.rec.malls[st.rec.m].map(pTile).join('')}</div>` : '<p class="meta">지금은 추천할 상품이 없어요</p>'}`;
+const recHtml = () => { if (!st.rec) newRec(); return `${shead(IC.leaf, '추천 상품', '일반 상품 평균보다 저렴한 상품')}<div class="hscroll">${st.rec.all.map(pTile).join('')}</div>${shead(IC.grid, '쇼핑몰별 추천 상품', '쇼핑몰을 고르면 추천이 바뀌어요')}<div id="recm">${recMall()}</div>`; };
 function search(q) {
   head('식재료 찾기', '홈', true);
   const t = (q || '').trim().replace(/\s+/g, '');
@@ -422,14 +436,15 @@ function search(q) {
   let body = searchBox(q || '');
   if (t && !hits.length) body += `${stateBox('empty', `"${esc(q)}"은(는) 아직 없어요`, '쇼핑몰 6곳에서 건강한 상품을 찾지 못했어요. 아래 카테고리에서 비슷한 식재료를 골라 보세요')}${groupsHtml()}`;
   else if (t) body += `<h2>찾은 식재료 <small>${hits.length}개</small></h2><div class="list">${hits.map(i => itemCard(i.id)).join('')}</div>`;
-  else body += `<h2>카테고리로 고르기</h2>${groupsHtml()}`;
-  $('#mn').innerHTML = body;
+  else body += `<h2>카테고리로 고르기</h2>${groupsHtml()}${recHtml()}`;
+  $('#mn').innerHTML = body; addArrows();
 }
 function group(i, m = '') {
   const g = GROUPS[i]; head(g, m === '' ? '홈' : D.malls[m], true);
-  const items = (m === '' ? D.items : itemsIn(m)).filter(x => x.group === g);
-  $('#mn').innerHTML = `<label class="gsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="${esc(g)}에서 찾기" aria-label="${esc(g)}에서 식재료 찾기" autocomplete="off"></label>${mallChips(m, 'group-' + i)}<p class="meta" id="gn">${items.length}개</p><div class="list" id="gl">${items.length ? items.map(x => itemCard(x.id, m)).join('') : stateBox('empty', `${esc(D.malls[m])}에는 아직 없어요`, '다른 쇼핑몰을 골라 보세요', aBtn('#group-' + i, '쇼핑몰 전체 보기', 1))}</div>`;
+  const items = pickItems(m, i);
+  $('#mn').innerHTML = `<label class="gsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="${esc(g)}에서 찾기" aria-label="${esc(g)}에서 식재료 찾기" autocomplete="off"></label>${pickSel(m, i)}<p class="meta" id="gn">${items.length}개</p><div class="list" id="gl">${items.length ? items.map(x => itemCard(x.id, m)).join('') : stateBox('empty', `${esc(D.malls[m])}에는 아직 없어요`, '다른 쇼핑몰을 골라 보세요', aBtn('#group-' + i, '쇼핑몰 전체 보기', 1))}</div>`;
   const draw = () => { const t = $('#gq').value.trim().replace(/\s+/g, ''); const hits = t ? items.filter(x => [x.name, ...x.alias].some(n => n.replace(/\s+/g, '').includes(t))) : items; $('#gn').textContent = t ? `찾은 식재료 ${hits.length}개` : `${items.length}개`; if (hits.length) { $('#gl').innerHTML = hits.map(x => itemCard(x.id, m)).join(''); return; }
+    if (t && D.items.some(x => x.group === g && [x.name, ...x.alias].some(n => n.replace(/\s+/g, '').includes(t)))) { $('#gl').innerHTML = missBox('', t, ''); return; }
     const other = t ? D.items.filter(x => x.group !== g && [x.name, ...x.alias].some(n => n.replace(/\s+/g, '').includes(t))) : [];
     const gs = [...new Set(other.map(x => x.group))];
     $('#gl').innerHTML = `${stateBox('empty', `"${esc($('#gq').value.trim())}"은(는) ${esc(g)}에 없어요`, gs.length ? `${gs.map(esc).join(', ')}에 있어요` : '다른 이름으로 찾거나 전체 식재료에서 골라 보세요', gs.length ? gs.map(x => aBtn(`#group-${GROUPS.indexOf(x)}`, `${x}로 넘어가기 ›`, 1)).join('') : aBtn('#all', '전체 식재료 보기', 1))}${other.map(x => itemCard(x.id)).join('')}`; };
@@ -451,9 +466,9 @@ function item(id, v) {
   const all = byItem[id] || [];
   const f = st.filter[id] || '', m = mallNow();
   const avail = FILTERS.filter(([, ls]) => all.some(p => p.l.some(l => ls.includes(l))));
-  const hasL = (p, n) => !n || p.l.some(l => FILTERS.find(x => x[0] === n)[1].includes(l)), hasM = (p, k) => k === '' || p.m === k;
-  let ps = all.filter(p => hasL(p, f) && hasM(p, m));
-  const cntL = n => all.filter(p => hasL(p, n) && hasM(p, m)).length, cntM = k => all.filter(p => hasL(p, f) && hasM(p, k)).length;
+  const hasL = (p, n) => !n || p.l.some(l => FILTERS.find(x => x[0] === n)[1].includes(l)), hasM = (p, k) => k === '' || p.m === k, low = !!st.lowI[id], hasW = p => !low || isLow(p);
+  let ps = all.filter(p => hasL(p, f) && hasM(p, m) && hasW(p));
+  const cntL = n => all.filter(p => hasL(p, n) && hasM(p, m) && hasW(p)).length, cntM = k => all.filter(p => hasL(p, f) && hasM(p, k) && hasW(p)).length;
   const opt = (v, n, c, on) => `<option value="${esc(v)}"${on ? ' selected' : c ? '' : ' disabled'}>${esc(n)} (${c})</option>`;
   ps.sort((a, b) => (a.up ?? 1e12) - (b.up ?? 1e12));
   const lim = st.more[id] || 30, isFav = fav.includes(id);
@@ -461,7 +476,7 @@ function item(id, v) {
   <div class="cover">${pic(id)}<div class="cv"><b>${esc(it.name)}</b><div class="meta">건강한 식재료 ${all.length}개 · 쇼핑몰 6곳</div></div></div>
   <div class="basis">${it.sub ? Object.entries(it.sub).map(([k, v]) => `일반 ${k} ${esc(it.name)} 평균 <b>${per(it)} ${won(v.mean)}</b> <span class="meta">(${v.n}개)</span>`).join('<br>') + `<br><span class="meta">고기 종류별로 따로 비교해요</span></div><div style="display:none">` : ''}${it.mean ? `일반 ${esc(it.name)} 평균 <b>${per(it)} ${won(it.mean)}</b>` : `<b>일반 ${esc(it.name)} 평균 확인은 아직 불가합니다</b><br>빠른 시일 내로 업데이트 하겠습니다`}<br><span class="meta">쇼핑몰 6곳 일반 상품 ${it.n}개 기준</span></div>
   <div class="tools"><button class="star" data-fav="${id}" aria-pressed="${isFav}">${isFav ? '★ 저장됨' : '☆ 자주 사는 식재료로 저장'}</button></div>
-  ${v === 'c' ? '' : `<div class="dds"><label class="dd">인증·표시<select data-sel="f"${f ? ' class="on"' : ''}>${opt('', '전체', cntL(''), !f)}${avail.map(([n]) => opt(n, n, cntL(n), f === n)).join('')}</select></label><label class="dd">쇼핑몰<select data-sel="m"${m === '' ? '' : ' class="on"'}>${opt('', '전체', cntM(''), m === '')}${D.malls.map((n, k) => opt(k, n, cntM(k), m === k)).join('')}</select></label></div>`}
+  ${v === 'c' ? '' : `<div class="dds"><label class="dd">인증·표시<select autocomplete="off" data-sel="f"${f ? ' class="on"' : ''}>${opt('', '전체', cntL(''), !f)}${avail.map(([n]) => opt(n, n, cntL(n), f === n)).join('')}</select></label><label class="dd">쇼핑몰<select autocomplete="off" data-sel="m"${m === '' ? '' : ' class="on"'}>${opt('', '전체', cntM(''), m === '')}${D.malls.map((n, k) => opt(k, n, cntM(k), m === k)).join('')}</select></label></div>${lowBtn(low, all.filter(p => hasL(p, f) && hasM(p, m) && isLow(p)).length)}`}
   <h2>${per(it)} 낮은 가격 순 <small>${ps.length}개</small></h2>
   ${listHtml(it, v === 'c' ? all.slice().sort((a, b) => (a.up ?? 1e12) - (b.up ?? 1e12)) : ps, v)}
   ${v !== 'c' && ps.length > lim ? `<p style="text-align:center"><button data-more="${id}">더 보기 (${ps.length - lim}개 남음)</button></p>` : ''}`;
@@ -550,7 +565,7 @@ const curItem = () => (location.hash.match(/^#item-(i\d+)(?:-m\d)?$/) || [, 'i06
 const mallNow = () => { const h = location.hash; if (h in st.mall) return st.mall[h]; const x = h.match(/^#item-i\d+-m(\d)$/); return x && D.malls[x[1]] ? +x[1] : ''; };
 const curVar = () => (location.hash.match(/^#v-([abc])$/) || [, st.variant])[1];
 // 뒤로 가기 하면 보던 위치로 돌아가기: 화면별 스크롤 위치를 기억
-const scrollMem = {}; let curHash = null, navNew = false;
+const scrollMem = {}; let curHash = null, navNew = false, pickFocus = '';
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) navNew = true; }, true);
 
 // ── v2: 상태 화면 보기 (빈 데이터 · 오류 · 처리 완료를 핵심 흐름 화면마다 미리 보기)
@@ -624,36 +639,44 @@ function route() {
   $('#scr').style.overflow = h === 'alert' ? 'hidden' : '';
   if (h === 'alert') $('#scr').scrollTop = 0;
   if (h === 'alert') alertScreen(); else if (h === 'home') home();
-  else if (h === 'search') { st.q = ''; search(''); } // 뒤로 갔다 오면 찾은 말을 지우고 처음부터
+  else if (h === 'search') { st.q = ''; if (isNew) st.rec = null; search(''); } // 뒤로 갔다 오면 찾은 말을 지우고 처음부터
   else if (h === 'credits') credits();
   else if (h === 'labels') labels();
   else if (m = h.match(/^(?:home-)?(fav|deal|news)$/)) listPage(m[1]);
   else if (h === 'basis' || h === 'home-basis') basis();
-  else if (m = h.match(/^all(?:-m([0-5]))?$/)) allItems(m[1] ? +m[1] : '');
+  else if (m = h.match(/^all(?:-m([0-5]))?$/)) { if (isNew) { st.cat = ''; st.low = false; } allItems(m[1] ? +m[1] : ''); }
   else if (h === 'admin') admin();
   else if (h === 'states') states();
   else if (h === 'ds') designSystem();
   else if (m = h.match(/^st-(home|find|list|product|label|shop)-(empty|error|done)$/)) stateView(m[1], m[2]);
   else if (m = h.match(/^v-([abc])$/)) item('i06', m[1]);
-  else if (m = h.match(/^group-(\d)(?:-m([0-5]))?$/)) group(+m[1], m[2] ? +m[2] : '');
-  else if (m = h.match(/^item-(i\d+)(?:-m[0-5])?$/)) { if (isNew) { delete st.filter[m[1]]; delete st.mall[location.hash]; } item(m[1]); } // 새로 들어오면 거르기를 비우고, 상품에서 뒤로 오면 그대로
+  else if (m = h.match(/^group-(\d)(?:-m([0-5]))?$/)) { if (isNew) st.low = false; group(+m[1], m[2] ? +m[2] : ''); }
+  else if (m = h.match(/^item-(i\d+)(?:-m[0-5])?$/)) { if (isNew) { delete st.filter[m[1]]; delete st.lowI[m[1]]; delete st.mall[location.hash]; } item(m[1]); } // 새로 들어오면 거르기를 비우고, 상품에서 뒤로 오면 그대로
   else if (m = h.match(/^p-(\d+)$/)) product(+m[1]);
   else alertScreen();
   $('#bn').style.display = 'none'; // 오른쪽 위 홈 버튼이 있어 아래 홈 버튼은 쓰지 않음
   $('#bnh').classList.toggle('on', location.hash === '#home');
   if ($('.cta')) document.body.classList.add('has-cta');
   if (isNew) delete scrollMem[curHash];
-  const y = scrollMem[curHash] || 0; $('#scr').scrollTo(0, y); if (y) requestAnimationFrame(() => $('#scr').scrollTo(0, y));
+  const y = scrollMem[curHash] || 0; if (pickFocus) { const el = $(`[data-pick="${pickFocus}"]`); pickFocus = ''; if (el) el.focus({ preventScroll: true }); }
+  $('#scr').scrollTo(0, y); if (y) requestAnimationFrame(() => $('#scr').scrollTo(0, y));
   addArrows();
 }
 document.addEventListener('submit', e => { if (e.target.id === 'sf') { e.preventDefault(); st.q = $('#q').value; search(st.q); } });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-back],[data-f],[data-more],[data-fav],[data-label],[data-go],[data-went],[data-close],[data-open]');
+  const t = e.target.closest('[data-back],[data-f],[data-more],[data-fav],[data-label],[data-go],[data-went],[data-close],[data-open],[data-low],[data-rec]');
   if (!t) return;
   if (t.dataset.went) { const k = t.dataset.went; setTimeout(() => wentSheet(k), 50); return; }
   if (t.matches('[data-close]') && (e.target === t || t.tagName !== 'DIV')) { if (t.tagName !== 'A') e.preventDefault(); closeSh(); return; }
   if (t.dataset.back !== undefined) history.length > 1 ? history.back() : (location.hash = 'home');
-  else if (t.dataset.f !== undefined) { const id = curItem(); st.filter[id] = t.dataset.f; if (!t.dataset.f) st.mall[location.hash] = ''; st.more[id] = 30; item(id, curVar()); toast(t.dataset.f ? `${t.dataset.f}만 보여요` : '거르기를 풀었어요'); }
+  else if (t.dataset.f !== undefined) { const id = curItem(); st.filter[id] = t.dataset.f; if (!t.dataset.f) { st.mall[location.hash] = ''; delete st.lowI[id]; } st.more[id] = 30; item(id, curVar()); toast(t.dataset.f ? `${t.dataset.f}만 보여요` : '거르기를 풀었어요'); }
+  else if (t.dataset.rec !== undefined) { st.rec.m = +t.dataset.rec; $('#recm').innerHTML = recMall(); addArrows(); $(`[data-rec="${st.rec.m}"]`).focus({ preventScroll: true }); }
+  else if (t.dataset.low !== undefined) {
+    const id = curItem(), x = location.hash.match(/^#(all|group-(\d))(?:-m(\d))?$/), y = $('#scr').scrollTop; let on;
+    if (x) { on = st.low = !st.low; const m = x[3] === undefined ? '' : +x[3]; x[2] === undefined ? allItems(m) : group(+x[2], m); }
+    else { on = st.lowI[id] = !st.lowI[id]; st.more[id] = 30; item(id, curVar()); }
+    $('#scr').scrollTo(0, y); $('[data-low]').focus({ preventScroll: true }); toast(on ? `일반보다 ${LOW}% 이상 저렴한 것만 보여요` : '전체를 보여요');
+  }
   else if (t.dataset.open !== undefined) { st.open = t.dataset.open; item(curItem(), curVar()); }
   else if (t.dataset.more) { st.more[t.dataset.more] = (st.more[t.dataset.more] || 30) + 30; item(t.dataset.more, curVar()); }
   else if (t.dataset.fav) { const id = t.dataset.fav; fav = fav.includes(id) ? fav.filter(x => x !== id) : [...fav, id]; saveFav(); item(id, curVar()); toast(fav.includes(id) ? '자주 사는 식재료에 저장했어요' : '자주 사는 식재료에서 뺐어요'); }
@@ -661,6 +684,15 @@ document.addEventListener('click', e => {
   else if (t.dataset.go) goSheet(t.dataset.go);
 });
 document.addEventListener('change', e => {
+  const pk = e.target.dataset && e.target.dataset.pick;
+  if (pk) { // 전체 식재료·카테고리 화면: 고른 대로 다시 그림. 뒤로 가기에는 쌓지 않음
+    const now = location.hash.match(/^#(all|group-(\d))(?:-m(\d))?$/), v = e.target.value, isAll = now[1] === 'all';
+    let m = now[3] ?? '', c = isAll ? String(st.cat) : now[2]; if (pk === 'm') m = v; else c = v;
+    st.cat = isAll && c !== '' ? +c : '';
+    const h = `#${isAll || c === '' ? 'all' : 'group-' + c}${m === '' ? '' : '-m' + m}`;
+    delete scrollMem[h]; if (h === location.hash) { allItems(m === '' ? '' : +m); $('[data-pick="c"]').focus({ preventScroll: true }); } else { pickFocus = pk; location.replace(h); }
+    toast(v === '' ? '전체를 보여요' : `${pk === 'm' ? D.malls[v] : GROUPS[v]}만 보여요`); return;
+  }
   const k = e.target.dataset && e.target.dataset.sel; if (!k) return;
   const id = curItem(), v = e.target.value;
   if (k === 'f') st.filter[id] = v; else st.mall[location.hash] = v === '' ? '' : +v;
