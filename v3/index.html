@@ -351,7 +351,7 @@ const itemsIn = m => D.items.filter(i => inMall(i.id, m).length);
 let LAB = '';
 const UNI = '유기농·무농약', FAM = [UNI, '유기농', '무농약'];
 const FA = [[UNI, ['유기농', '무농약', '무농약 또는 유기농']], ...FILTERS];
-const LSHORT = {'동물복지·방사 달걀': '동물복지·방사', 'GAP 우수관리 (친환경 인증 아님)': 'GAP', '인증 종류 확인 필요': '친환경'};
+const LSHORT = {'동물복지·방사 달걀': '동물복지·방사', 'GAP 우수관리 (친환경 인증 아님)': 'GAP', '인증 종류 확인 필요': '인증 확인 필요'};
 const hasLab = (p, n) => !n || p.l.some(l => FA.find(x => x[0] === n)[1].includes(l));
 const labKeys = ps => { const y = ps.some(p => hasLab(p, '유기농')), m = ps.some(p => hasLab(p, '무농약')); return [...(y && m ? [UNI] : y ? ['유기농'] : m ? ['무농약'] : []), ...FILTERS.map(x => x[0]).filter(n => !FAM.includes(n) && ps.some(p => hasLab(p, n)))]; };
 const labFit = (n, ks) => FAM.includes(n) && !ks.includes(n) ? ks.find(k => FAM.includes(k)) || n : n;
@@ -505,7 +505,7 @@ function item(id, v) {
   <div class="basis">${it.sub ? Object.entries(it.sub).map(([k, v]) => `일반 ${k} ${esc(it.name)} 평균 <b>${per(it)} ${won(v.mean)}</b> <span class="meta">(${v.n}개)</span>`).join('<br>') + `<br><span class="meta">고기 종류별로 따로 비교해요</span></div><div style="display:none">` : ''}${it.mean ? `일반 ${esc(it.name)} 평균 <b>${per(it)} ${won(it.mean)}</b>` : `<b>일반 ${esc(it.name)} 평균 확인은 아직 불가합니다</b><br>빠른 시일 내로 업데이트 하겠습니다`}<br><span class="meta">쇼핑몰 6곳 일반 상품 ${it.n}개 기준</span></div>
   <a class="how" href="#basis">평균은 어떻게 구했나요? ›</a>
   <div class="tools"><button class="star" data-fav="${id}" aria-pressed="${isFav}">${isFav ? '★ 저장됨' : '☆ 자주 사는 식재료로 저장'}</button></div>
-  ${v === 'c' ? '' : `<div class="dds"><label class="dd">인증·표시<select autocomplete="off" data-sel="f"${f ? ' class="on"' : ''}>${opt('', '전체', cntL(''), !f)}${avail.map(([n]) => opt(n, n === '인증 종류 확인 필요' ? '친환경 (' + n + ')' : n, cntL(n), f === n)).join('')}</select></label><label class="dd">쇼핑몰<select autocomplete="off" data-sel="m"${m === '' ? '' : ' class="on"'}>${opt('', '전체', cntM(''), m === '')}${D.malls.map((n, k) => opt(k, n, cntM(k), m === k)).join('')}</select></label></div>${lowBtn(low, all.filter(p => hasL(p, f) && hasM(p, m) && isLow(p)).length, labChips(ks, f, cntL))}`}
+  ${v === 'c' ? '' : `<div class="dds"><label class="dd">인증·표시<select autocomplete="off" data-sel="f"${f ? ' class="on"' : ''}>${opt('', '전체', cntL(''), !f)}${avail.map(([n]) => opt(n, n, cntL(n), f === n)).join('')}</select></label><label class="dd">쇼핑몰<select autocomplete="off" data-sel="m"${m === '' ? '' : ' class="on"'}>${opt('', '전체', cntM(''), m === '')}${D.malls.map((n, k) => opt(k, n, cntM(k), m === k)).join('')}</select></label></div>${lowBtn(low, all.filter(p => hasL(p, f) && hasM(p, m) && isLow(p)).length, labChips(ks, f, cntL))}`}
   <h2>저렴한 상품부터 보여요 <small>${ps.length}개 · ${per(it)} 가격 순</small></h2>
   ${listHtml(it, v === 'c' ? all.slice().sort((a, b) => (a.up ?? 1e12) - (b.up ?? 1e12)) : ps, v)}
   ${v !== 'c' && ps.length > lim ? `<p style="text-align:center"><button data-more="${id}">더 보기 (${ps.length - lim}개 남음)</button></p>` : ''}`;
