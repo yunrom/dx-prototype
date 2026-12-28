@@ -22,7 +22,7 @@ h2{font-size:76px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
 #s1 p{font-size:42px;line-height:1.5;margin-top:48px;color:#d9ece2}
 #s1 .ph{border-color:#0c3b2d}
 /* 2 */
-#s2{grid-template-rows:auto 1fr auto;row-gap:44px;padding-bottom:130px}
+#s2,#s3{grid-template-rows:auto 1fr auto;row-gap:44px;padding-bottom:130px}
 .q{display:grid;grid-template-columns:auto 1fr;column-gap:90px;align-items:center}
 .dots{display:grid;grid-template-columns:repeat(8,84px);gap:24px}
 .dots i{height:84px;border-radius:50%;background:#cfd8d2}
@@ -53,11 +53,23 @@ td.up{color:var(--g)}
 .next{margin-top:40px;background:var(--g2);border-radius:28px;padding:36px 40px;font-size:36px;line-height:1.5}
 .next b{color:var(--g)}
 /* 4 */
-#s6{grid-template-rows:auto 1fr;row-gap:72px}
-#s6 dl{display:grid;align-content:start}
-#s6 div{display:grid;grid-template-columns:680px 1fr;column-gap:60px;padding:46px 0;border-top:2px solid var(--line);align-items:baseline}
-#s6 dt{font-size:50px;font-weight:800;color:var(--g)}
-#s6 dd{font-size:42px;line-height:1.5}
+.d64{grid-template-columns:repeat(10,58px);gap:16px}
+.d64 i{height:58px}
+.d64 i.f{background:var(--g)}
+#s3 .big{color:var(--g);font-size:104px}
+#s3 table{margin-top:18px}
+#s3 small{margin-top:20px}
+#s3{row-gap:30px}
+#s3 th,#s3 td{padding:8px 0;font-size:36px}
+#s3 td{text-align:right;color:var(--g)}
+#s8{row-gap:52px}
+#s8 div{padding:32px 0}
+.src{font-size:26px;line-height:1.5;color:var(--sub)}
+.li{grid-template-rows:auto 1fr auto;row-gap:64px;padding-bottom:120px}
+.li dl{display:grid;align-content:start}
+.li div{display:grid;grid-template-columns:680px 1fr;column-gap:60px;padding:46px 0;border-top:2px solid var(--line);align-items:baseline}
+.li dt{font-size:50px;font-weight:800;color:var(--g)}
+.li dd{font-size:42px;line-height:1.5}
 #nav{position:fixed;right:20px;bottom:14px;display:flex;align-items:center;gap:4px;font-size:15px;color:#5c625c;background:rgb(255 255 255/.9);border-radius:99px;padding:2px 6px}
 #nav button{font:inherit;font-size:20px;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;border-radius:50%}
 #nav button:hover{background:var(--box)}
@@ -78,7 +90,24 @@ td.up{color:var(--g)}
   <div><div class="big">23명 중 10명</div><p>일반 상품을 고르고도<br>가격 차이는 기억하지 못했다</p><small>설문 29명 중, 유기농·무항생제 상품을 보고도<br>일반 상품을 고른 적이 있는 23명</small></div></div>
   <p class="prob">건강한 식재료를 사고 싶지만 가격이 부담되는 사람은, 일반 상품보다 <b>얼마나 더 비싼지 판단하지 못해</b> 포기하거나 아무거나 고른다.</p>
 </section>
-<section class="s ba" id="s3" aria-label="3장">
+<section class="s" id="s3" aria-label="3장">
+  <h2>평균이 더 저렴한 식재료는 일부였다</h2>
+  <div class="q"><div class="dots d64" role="img" aria-label="64개 중 5개"></div>
+  <div><div class="big">64개 중 5개</div>
+  <table><tbody><tr><th scope="row">케일</th><td>32% 저렴</td></tr><tr><th scope="row">돼지 앞다리살</th><td>16% 저렴</td></tr><tr><th scope="row">상추</th><td>12% 저렴</td></tr><tr><th scope="row">딸기</th><td>9% 저렴</td></tr><tr><th scope="row">새송이버섯</th><td>1% 저렴</td></tr></tbody></table>
+  <small>건강한 상품이 5개 이상인 식재료 64개의 평균을<br>일반 상품 평균과 비교 (12월 23일 조사)</small></div></div>
+  <p class="prob">나머지 59개는 건강한 상품의 평균이 더 비쌌다. 64개의 중간값은 <b>46% 더 비싸다</b>.</p>
+</section>
+<section class="s li" id="s4" aria-label="4장">
+  <h2>건강한 식재료가 더 저렴할 때도 있다</h2>
+  <dl>
+  <div><dt>계약재배는 가격이 덜 흔들린다</dt><dd>2011년 장마 때 대구의 적상추 100g은<br>일반 2,340원, 유기농 866~933원이었다.</dd></div>
+  <div><dt>지금 일반 상추가 비싸다</dt><dd>적상추 100g의 전국 평균 소매가격은 1,872원으로<br>1년 전보다 97.9% 올랐다.</dd></div>
+  <div><dt>반대로 더 벌어질 때도 있다</dt><dd>올해 배추 10kg의 산지 가격은<br>일반 약 3,500원, 친환경(한 업체) 약 7,500원이다.</dd></div>
+  </dl>
+  <p class="src">자료: 매일신문 2011.8.4 · 매일신문 2026.12.28(한국농수산식품유통공사 조사) · 한국농어민신문 2026.12.4</p>
+</section>
+<section class="s ba" id="s5" aria-label="5장">
   <h2>알림에서 본 식재료를 바로 찾게 했다</h2>
   <div><table><thead><tr><th scope="col">사용성 테스트</th><th scope="col" style="padding-left:32px">1차 (v2)</th><th scope="col" style="padding-left:32px">2차 (v3 초안)</th></tr></thead>
   <tbody><tr><th scope="row">알림에서 본<br>식재료를 골랐다</th><td>2명 중 0명</td><td class="up">3명 중 3명</td></tr></tbody></table>
@@ -86,7 +115,7 @@ td.up{color:var(--g)}
   <figure><figcaption>고치기 전 (v2)</figcaption><div class="ph"><img src="img/v2-home.jpg" alt="v2 홈 화면. 알림에서 본 식재료가 없다"></div></figure>
   <figure class="v3"><figcaption>고친 뒤 (v3)</figcaption><div class="ph"><img src="img/s2.jpg" alt="v3 홈 화면. 검색창 아래에 방금 알림에서 본 식재료 상추가 있다"></div></figure>
 </section>
-<section class="s ba" id="s4" aria-label="4장">
+<section class="s ba" id="s6" aria-label="6장">
   <h2>평균 구하는 법을 한 문장으로 요약했다</h2>
   <div><table><thead><tr><th scope="col">사용성 테스트</th><th scope="col" style="padding-left:32px">1차 (v2)</th><th scope="col" style="padding-left:32px">2차 (v3 초안)</th></tr></thead>
   <tbody><tr><th scope="row">평균 가격을 구한<br>방법을 말했다</th><td>2명 중 0명</td><td class="up">3명 중 3명</td></tr></tbody></table>
@@ -95,7 +124,7 @@ td.up{color:var(--g)}
   <figure><figcaption>고치기 전 (v2)</figcaption><div class="ph"><img src="img/v2-basis.jpg" alt="v2의 평균 설명 화면. 네 단계의 긴 글이다"></div></figure>
   <figure class="v3"><figcaption>고친 뒤 (v3)</figcaption><div class="ph"><img src="img/s7.jpg" alt="v3의 평균 설명 화면. 맨 위에 한 문장 요약과 상추 예가 있다"></div></figure>
 </section>
-<section class="s ba" id="s5" aria-label="5장">
+<section class="s ba" id="s7" aria-label="7장">
   <h2>인증·표시의 뜻을 바로 보이게 했다</h2>
   <div><p class="big3">3명 모두 막혔다</p>
   <p class="why">2차 테스트에서 상품에 붙은 표시가<br>무슨 뜻인지 확인하는 과업</p>
@@ -103,10 +132,11 @@ td.up{color:var(--g)}
   <figure><figcaption>고치기 전 (v3 초안)</figcaption><div class="ph"><img src="img/draft-p.jpg" alt="v3 초안의 상품 화면. 무농약 표시만 있고 뜻은 보이지 않는다"></div></figure>
   <figure class="v3"><figcaption>고친 뒤 (v3)</figcaption><div class="ph"><img src="img/v3-p.jpg" alt="v3의 상품 화면. 무농약 표시와 「합성농약을 안 썼어요」가 함께 보인다"></div></figure>
 </section>
-<section class="s" id="s6" aria-label="6장">
+<section class="s li" id="s8" aria-label="8장">
   <h2>다음에 할 것</h2>
   <dl>
   <div><dt>가격 자동 갱신</dt><dd>지금은 12월 23일에 조사한 가격이다.<br>쇼핑몰과 제휴해 자동으로 바뀌게 한다.</dd></div>
+  <div><dt>배송비를 더한 가격 비교</dt><dd>「배송비 포함」을 고르면<br>배송비까지 더한 가격으로 비교한다.</dd></div>
   <div><dt>용량을 모르는 상품 비교</dt><dd>상품명에 용량이 없어 비교하지 못한 227개도 비교한다.</dd></div>
   <div><dt>남은 사용성 이슈</dt><dd>쿠팡 상품 페이지가 막힐 때가 있다.<br>실제 상품 사진이 아니라 식재료 예시 사진이다.</dd></div>
   </dl>
@@ -115,7 +145,7 @@ td.up{color:var(--g)}
 <nav id="nav" aria-label="슬라이드 넘기기"><button id="pv" aria-label="이전">‹</button><span id="no"></span><button id="nx" aria-label="다음">›</button></nav>
 <script>
 const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.s')];
-$('.dots').innerHTML=Array.from({length:23},(_,i)=>`<i class="${i<10?'f':''}"></i>`).join('');
+const dots=(q,n,f)=>$(q).innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<f?'f':''}"></i>`).join('');dots('#s2 .dots',23,10);dots('.d64',64,5);
 let n=0;
 function draw(){S.forEach((s,i)=>s.classList.toggle('on',i===n));$('#no').textContent=`${n+1} / ${S.length}`;
   history.replaceState(null,'','#'+(n+1))}
