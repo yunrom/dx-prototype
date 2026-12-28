@@ -34,33 +34,28 @@ h2{font-size:76px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
 .prob b{color:var(--g)}
 .demo{position:absolute;right:120px;top:108px;font-size:32px;font-weight:700;color:#fff;background:var(--g);border-radius:99px;padding:18px 36px;text-decoration:none}
 /* 3 */
-#s3{grid-template-columns:1fr 390px 390px;column-gap:64px;grid-template-rows:auto 1fr;row-gap:48px}
-#s3 h2{grid-column:1/-1}
-#s3 figure{margin:0}
-#s3 figcaption{font-size:34px;font-weight:700;margin-bottom:20px;color:var(--sub)}
-#s3 figure.v3 figcaption{color:var(--g)}
-#s3 .ph{height:690px}
-#s3 figure.v3 .ph{border-color:var(--g)}
+.ba{grid-template-columns:1fr 390px 390px;column-gap:64px;grid-template-rows:auto 1fr;row-gap:48px}
+.ba h2{grid-column:1/-1}
+.ba figure{margin:0}
+.ba figcaption{font-size:34px;font-weight:700;margin-bottom:20px;color:var(--sub)}
+.ba figure.v3 figcaption{color:var(--g)}
+.ba .ph{height:690px}
+.ba figure.v3 .ph{border-color:var(--g)}
 table{border-collapse:collapse;width:100%;font-size:36px;line-height:1.4}
 th,td{text-align:left;padding:26px 0;border-bottom:2px solid var(--line);vertical-align:middle;font-weight:500}
 thead th{font-size:30px;color:var(--sub);padding-top:0}
 td{white-space:nowrap;padding-left:32px;font-weight:800;font-size:40px}
 td.up{color:var(--g)}
-.next{margin-top:48px;background:var(--g2);border-radius:28px;padding:36px 40px;font-size:36px;line-height:1.5}
+.lk{font-size:30px;font-weight:700;color:var(--g);margin:36px 0 14px}
+.link{display:block;width:100%;border:2px solid var(--line);border-radius:20px;padding:12px}
+.next{margin-top:40px;background:var(--g2);border-radius:28px;padding:36px 40px;font-size:36px;line-height:1.5}
 .next b{color:var(--g)}
 /* 4 */
-#s4{grid-template-rows:auto 1fr;row-gap:72px}
-#s4 dl{display:grid;align-content:start}
-#s4 div{display:grid;grid-template-columns:680px 1fr;column-gap:60px;padding:46px 0;border-top:2px solid var(--line);align-items:baseline}
-#s4 dt{font-size:50px;font-weight:800;color:var(--g)}
-#s4 dd{font-size:42px;line-height:1.5}
-/* 5 */
-#s5{grid-template-columns:416px 1fr;column-gap:130px;align-items:center;padding:80px 120px 80px 200px}
-#s5 .ph{height:900px;width:430px}
-.app{display:inline-block;margin-top:44px;font-size:40px;font-weight:800;padding:24px 52px;border-radius:99px;background:var(--g);color:#fff;text-decoration:none}
-#s5 h2{font-size:44px;color:var(--sub);font-weight:700;margin-bottom:32px;letter-spacing:0}
-#s5 li{list-style:none;font-size:36px;line-height:1.4;padding:12px 28px;border-radius:20px;color:var(--sub);cursor:pointer}
-#s5 li.on{background:var(--g2);color:var(--g);font-weight:800}
+#s5{grid-template-rows:auto 1fr;row-gap:72px}
+#s5 dl{display:grid;align-content:start}
+#s5 div{display:grid;grid-template-columns:680px 1fr;column-gap:60px;padding:46px 0;border-top:2px solid var(--line);align-items:baseline}
+#s5 dt{font-size:50px;font-weight:800;color:var(--g)}
+#s5 dd{font-size:42px;line-height:1.5}
 #nav{position:fixed;right:20px;bottom:14px;display:flex;align-items:center;gap:4px;font-size:15px;color:#5c625c;background:rgb(255 255 255/.9);border-radius:99px;padding:2px 6px}
 #nav button{font:inherit;font-size:20px;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;border-radius:50%}
 #nav button:hover{background:var(--box)}
@@ -81,16 +76,25 @@ td.up{color:var(--g)}
   <div><div class="big">23명 중 10명</div><p>일반 상품을 고르고도<br>가격 차이는 기억하지 못했다</p><small>설문 29명 중, 유기농·무항생제 상품을 보고도<br>일반 상품을 고른 적이 있는 23명</small></div></div>
   <p class="prob">건강한 식재료를 사고 싶지만 가격이 부담되는 사람은, 일반 상품보다 <b>얼마나 더 비싼지 판단하지 못해</b> 포기하거나 아무거나 고른다.</p>
 </section>
-<section class="s" id="s3" aria-label="3장">
-  <h2>두 명 모두 막힌 곳을 고쳤다</h2>
+<section class="s ba" id="s3" aria-label="3장">
+  <h2>알림에서 본 식재료를 바로 찾게 했다</h2>
   <div><table><thead><tr><th scope="col">사용성 테스트</th><th scope="col" style="padding-left:32px">1차 (v2)</th><th scope="col" style="padding-left:32px">2차 (v3 초안)</th></tr></thead>
-  <tbody><tr><th scope="row">알림에서 본<br>식재료를 골랐다</th><td>2명 중 0명</td><td class="up">3명 중 3명</td></tr>
-  <tr><th scope="row">평균 가격을 구한<br>방법을 말했다</th><td>2명 중 0명</td><td class="up">3명 중 3명</td></tr></tbody></table>
-  <p class="next">2차에서는 세 명 모두 <b>인증·표시의 뜻</b>을 확인하는 데서 막혔다. 누르지 않아도 뜻이 보이게 고쳤다.</p></div>
+  <tbody><tr><th scope="row">알림에서 본<br>식재료를 골랐다</th><td>2명 중 0명</td><td class="up">3명 중 3명</td></tr></tbody></table>
+  <p class="next">홈에 알림 이야기가 없어 다른 식재료를 골랐다. <b>방금 알림에서 본 식재료</b>를 홈 맨 위에 넣었다.</p></div>
   <figure><figcaption>고치기 전 (v2)</figcaption><div class="ph"><img src="img/v2-home.jpg" alt="v2 홈 화면. 알림에서 본 식재료가 없다"></div></figure>
   <figure class="v3"><figcaption>고친 뒤 (v3)</figcaption><div class="ph"><img src="img/s2.jpg" alt="v3 홈 화면. 검색창 아래에 방금 알림에서 본 식재료 상추가 있다"></div></figure>
 </section>
-<section class="s" id="s4" aria-label="4장">
+<section class="s ba" id="s4" aria-label="4장">
+  <h2>평균 구하는 법을 한 문장으로 요약했다</h2>
+  <div><table><thead><tr><th scope="col">사용성 테스트</th><th scope="col" style="padding-left:32px">1차 (v2)</th><th scope="col" style="padding-left:32px">2차 (v3 초안)</th></tr></thead>
+  <tbody><tr><th scope="row">평균 가격을 구한<br>방법을 말했다</th><td>2명 중 0명</td><td class="up">3명 중 3명</td></tr></tbody></table>
+  <p class="lk">가격 바로 아래에서 설명을 연다</p>
+  <img class="link" src="img/link.jpg" alt="일반 상추 평균 100g당 2,049원 아래에 「평균은 어떻게 구했나요?」 링크가 있다">
+  <p class="next">2차에서 새로 막힌 곳: <b>인증·표시의 뜻</b>.<br>누르지 않아도 뜻이 보이게 고쳤다.</p></div>
+  <figure><figcaption>고치기 전 (v2)</figcaption><div class="ph"><img src="img/v2-basis.jpg" alt="v2의 평균 설명 화면. 네 단계의 긴 글이다"></div></figure>
+  <figure class="v3"><figcaption>고친 뒤 (v3)</figcaption><div class="ph"><img src="img/s7.jpg" alt="v3의 평균 설명 화면. 맨 위에 한 문장 요약과 상추 예가 있다"></div></figure>
+</section>
+<section class="s" id="s5" aria-label="5장">
   <h2>다음에 할 것</h2>
   <dl>
   <div><dt>가격 자동 갱신</dt><dd>지금은 12월 23일에 조사한 가격이다.<br>쇼핑몰과 제휴해 자동으로 바뀌게 한다.</dd></div>
@@ -98,27 +102,18 @@ td.up{color:var(--g)}
   <div><dt>남은 사용성 이슈</dt><dd>쿠팡 상품 페이지가 막힐 때가 있다.<br>실제 상품 사진이 아니라 식재료 예시 사진이다.</dd></div>
   </dl>
 </section>
-<section class="s" id="s5" aria-label="5장 시연">
-  <div class="ph"><a href="https://healthy-price.vercel.app/v3/#alert-i06" target="_blank" rel="noopener" aria-label="실제 앱 열기"><img id="step" src="img/s1.jpg" alt=""></a></div>
-  <div><h2>실제 앱으로 시연</h2><ol></ol><a class="app" href="https://healthy-price.vercel.app/v3/#alert-i06" target="_blank" rel="noopener">실제 앱 열기 ›</a></div>
-</section>
 </main></div>
 <nav id="nav" aria-label="슬라이드 넘기기"><button id="pv" aria-label="이전">‹</button><span id="no"></span><button id="nx" aria-label="다음">›</button></nav>
 <script>
-const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.s')],
-STEPS=['가격 소식 알림에서 상추를 누른다','홈에서 알림에서 본 상추로 간다','건강한 상추 45개를 100g당 가격으로 본다','「유기농·무농약」 18개만 남긴다','일반 상추보다 39% 저렴한 것을 확인한다','무농약이 보장하지 않는 것까지 읽는다','평균 가격을 구한 방법을 본다','가격과 배송비를 확인하고 쇼핑몰로 간다'];
+const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.s')];
 $('.dots').innerHTML=Array.from({length:23},(_,i)=>`<i class="${i<10?'f':''}"></i>`).join('');
-$('#s5 ol').innerHTML=STEPS.map((t,i)=>`<li data-i="${i}">${i+1}. ${t}</li>`).join('');
-const keep=STEPS.map((_,i)=>{const m=new Image();m.src=`img/s${i+1}.jpg`;return m}); // 인터넷이 끊겨도 보이게 미리 받는다
-let n=0,k=0;
+let n=0;
 function draw(){S.forEach((s,i)=>s.classList.toggle('on',i===n));$('#no').textContent=`${n+1} / ${S.length}`;
-  $('#step').src=keep[k].src;$('#step').alt=STEPS[k];document.querySelectorAll('#s5 li').forEach((l,i)=>l.classList.toggle('on',i===k));
   history.replaceState(null,'','#'+(n+1))}
-function go(d){if(n===4&&k+d>=0&&k+d<STEPS.length)k+=d;else if(n+d>=0&&n+d<S.length){n+=d;k=0}draw()}
+function go(d){if(n+d>=0&&n+d<S.length)n+=d;draw()}
 function fit(){const z=Math.min($("#view").clientWidth/1920,$("#view").clientHeight/1080);$('#stage').style.transform=`scale(${z}) translate(-50%,-50%)`}
-const read=()=>{const v=parseInt(location.hash.slice(1));if(v>=1&&v<=S.length){n=v-1;k=0}draw()};
+const read=()=>{const v=parseInt(location.hash.slice(1));if(v>=1&&v<=S.length)n=v-1;draw()};
 $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);
-$('#s5 ol').onclick=e=>{const l=e.target.closest('li');if(l){k=+l.dataset.i;draw()}};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.target.closest('button,a'))){e.preventDefault();go(1)}
   else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
