@@ -238,7 +238,7 @@ img.fit{object-fit:contain!important;background:#fff;padding:4px;box-sizing:bord
 /* v2 부품: 안내 상자 (빈 데이터·오류·처리 완료) */
 .state{text-align:center;padding:28px 18px;margin:16px 0;border-radius:20px;background:var(--box)}
 .state .si{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-t);font-weight:800}
-.state h3{margin:0 0 4px;font-size:var(--fs-h)}
+.state h3{margin:0 0 4px;font-size:var(--fs-h);word-break:keep-all}
 .state p{margin:0 0 14px;color:var(--sub);font-size:var(--fs-b);word-break:keep-all}
 .state .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .state.empty .si{background:var(--g2);color:var(--g)}
@@ -261,7 +261,15 @@ img.fit{object-fit:contain!important;background:#fff;padding:4px;box-sizing:bord
 .bsum{background:var(--g2);border-radius:20px;padding:16px;font-size:var(--fs-h);font-weight:800;line-height:1.5;word-break:keep-all}
 .bsum em{font-style:normal;color:var(--g)}
 .bex{margin-top:12px}.bex .ln{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:var(--fs-b)}.bex .ln:first-of-type{border-top:0}
-.low1{align-self:flex-start;background:var(--g);color:#fff;border-radius:99px;padding:2px 10px;font-size:var(--fs-s);font-weight:700}
+.top1{flex-wrap:wrap;border:2px solid var(--g);padding-top:0;overflow:hidden}
+.low1{flex:0 0 calc(100% + 28px);box-sizing:border-box;margin:0 -14px;background:var(--g);color:#fff;padding:7px 14px;font-size:var(--fs-b);font-weight:800}
+.mean{margin:12px 0 0;background:var(--card);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.mean h4{margin:0;padding:12px 14px 4px;font-size:var(--fs-s);color:var(--sub);font-weight:700}
+.mean button{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;justify-items:start;width:100%;min-height:52px;padding:8px 14px 12px;border:0;border-radius:0;background:none;box-shadow:none;text-align:left;color:var(--ink);font-weight:500}
+.mean button+button{border-top:1px solid var(--line)}
+.mean .my{grid-column:1;font-size:var(--fs-b);line-height:1.4;word-break:keep-all}
+.mean .mgo{grid-column:2;grid-row:1/3;font-size:var(--fs-s);font-weight:700;color:var(--g);white-space:nowrap}
+.pfig{position:relative;margin:0}.pfig figcaption{position:absolute;left:10px;bottom:10px;background:rgb(15 40 22/.72);color:#fff;border-radius:99px;padding:4px 12px;font-size:var(--fs-s)}
 .lowb{min-height:36px;padding:6px 14px;border-radius:99px;font-size:var(--fs-s);font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:none}
 .lowb b{color:var(--sale)}.lowb[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}.lowb[aria-pressed=true] b{color:#fff}.lowb:disabled{opacity:.45}
 .dd select.on{background-color:var(--g2);border-color:var(--g3);color:var(--g)}
@@ -320,6 +328,8 @@ const pname = p => ITEMS[p.i].name + (p.f ? ' · ' + p.f : '');
 const qty = p => { if (!p.q) return '용량 모름'; if (ITEMS[p.i].unit === '1구') return p.q + '구'; const g = p.q < 100 ? p.q : Math.round(p.q / 10) * 10; return g >= 1000 ? (g / 1000).toFixed(g % 1000 ? 1 : 0) + 'kg' : g + 'g'; };
 const diffOf = p => { const r = ref(p); if (!p.up) return {cls:'none', txt:'비교 정보 없음', why:'용량 정보가 없어요'}; if (!r) return {cls:'none', txt:'비교 정보 없음', why: ITEMS[p.i].sub && !subOf(p) ? '상품명에 고기 종류가 없어 비교할 수 없어요' : '일반 ' + refName(p) + ' 상품이 5개보다 적어요'}; const d = p.up - r, pct = Math.round(Math.abs(d) / r * 100), nm = refName(p); if (d === 0) return {cls:'', txt:'일반과 같은 가격', long:'일반 ' + nm + '와 100g당 가격이 같아요', d, pct}; return {cls: d > 0 ? 'up' : 'down', txt: (d > 0 ? '▲' : '▼') + pct + '%', long:'일반 ' + nm + '보다 ' + per(ITEMS[p.i]) + ' ' + won(Math.abs(d)) + ' ' + (d > 0 ? '비싸요' : '저렴해요'), d, pct}; };
 const chips = (p, click) => '<div class="chips">' + p.l.map(l => click ? `<button class="chip ${l==='GAP'?'gap':l==='친환경'?'unk':''}" data-label="${esc(l)}">${esc(SHOW(l))} ⓘ</button>` : `<span class="chip ${l==='GAP'?'gap':l==='친환경'?'unk':''}">${esc(SHOW(l))}</span>`).join('') + '</div>';
+// v3: 상품 화면에서는 표시마다 뜻 한 줄을 바로 보여 줌. 누르면 보장하지 않는 것과 근거까지 나옴
+const meanRows = p => `<div class="mean"><h4>인증·표시 뜻</h4>${p.l.map(l => `<button type="button" data-label="${esc(l)}"><span class="chip ${l==='GAP'?'gap':l==='친환경'?'unk':''}">${esc(SHOW(l))}</span><span class="my">${esc(LABELS[l].yes)}</span><span class="mgo">자세히 ›</span></button>`).join('')}</div>`;
 let fav; try { fav = JSON.parse(localStorage.getItem('fav-v1')) || ['i06','i34','i01']; } catch (e) { fav = ['i06','i34','i01']; }
 fav = fav.filter(id => ITEMS[id]);
 const saveFav = () => { try { localStorage.setItem('fav-v1', JSON.stringify(fav)); } catch (e) {} };
@@ -371,7 +381,7 @@ const pickSel = (m, c) => { const cnt = (k, g) => pickItems(k, g).length;
 const cheaperCount = id => (byItem[id] || []).filter(p => !p.l.every(l => l === 'GAP') && (diffOf(p).d ?? 1) < 0).length;
 // 알림 식재료: 농약을 쓰지 않은(유기농·무농약) 저렴한 상품이 5개 이상인 식재료 중에서 열 때마다 무작위로 고름
 const NOTI_POOL = D.items.map(it => it.id).filter(id => (byItem[id] || []).filter(p => p.l.some(l => l === '유기농' || l === '무농약') && (diffOf(p).d ?? 1) < 0).length >= 5);
-const NOTI = NOTI_POOL[Math.floor(Math.random() * NOTI_POOL.length)] || 'i06';
+let NOTI = NOTI_POOL[Math.floor(Math.random() * NOTI_POOL.length)] || 'i06';
 const badge = d => d.d === undefined ? '' : `<span class="badge ${d.cls}">${d.d < 0 ? '▼' : '▲'}${d.pct}%</span>`;
 const itemCard = (id, m = '') => { const it = ITEMS[id], ps = inMall(id, m), b = m === '' ? best(id) : bestIn(id, m); return `<a class="card pcard" href="#item-${id}${m === '' ? '' : '-m' + m}">${pic(id, 'thumb')}<div class="pbody"><div class="row"><span class="name">${esc(it.name)}</span>${b ? badge(diffOf(b)) : ''}</div><div class="meta">${m === '' ? '건강한 식재료' : esc(D.malls[m])} ${ps.length}개</div><div class="meta">일반 평균 ${it.mean ? per(it) + ' ' + won(it.mean) : '확인 중'}</div>${b ? `<div class="price">최저 ${per(it)} ${won(b.up)}</div>` : ''}</div></a>`; };
 const favCard = id => { const it = ITEMS[id], b = best(id); return `<a class="card fav" href="#item-${id}">${pic(id)}<div class="fb"><div class="name">${esc(it.name)}</div><div class="meta">최저 ${b ? per(it) + ' ' + won(b.up) : '-'}</div>${b ? badge(diffOf(b)) : ''}</div></a>`; };
@@ -404,6 +414,14 @@ const stateBox = (kind, title, desc, acts = '') => `<div class="state ${kind}" r
 const aBtn = (href, t, main) => `<a class="btn${main ? ' main' : ''}" href="${href}">${esc(t)}</a>`;
 let toastT; const toast = t => { $('.toast') && $('.toast').remove(); const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = t; $('.app').append(el); clearTimeout(toastT); toastT = setTimeout(() => el.remove(), 2200); };
 const emptyFav = () => stateBox('empty', '자주 사는 식재료가 아직 없어요', '식재료 화면에서 「☆ 자주 사는 식재료로 저장」을 누르면 여기에 모여요', aBtn('#all', '식재료 고르러 가기', 1));
+// v3: 홈 배너를 4초마다 넘김. 손대거나 글자판으로 고르면 멈추고, 움직임 줄이기를 켠 휴대폰에서는 움직이지 않음
+let bnT; function autoBanner(bs) {
+  clearInterval(bnT);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stop = () => clearInterval(bnT);
+  ['pointerdown', 'wheel', 'touchstart', 'focusin', 'mouseenter'].forEach(e => bs.addEventListener(e, stop, { passive: true }));
+  bnT = setInterval(() => { if (!bs.isConnected) return stop(); if (document.hidden || $('#sh').innerHTML) return; const n = bs.children.length, k = Math.round(bs.scrollLeft / bs.clientWidth); bs.scrollTo({ left: (k + 1) % n * bs.clientWidth, behavior: 'smooth' }); }, 4000);
+}
 function home() {
   head('건강한 식재료');
   const deals = dealList().slice(0, 12);
@@ -412,12 +430,13 @@ function home() {
   const banners = `<div class="banners" id="bns"><a class="bnr b0" href="#search"><div><small>쇼핑몰 6곳 한 번에</small><b>건강한 식재료,<br>비교하며 구매해요</b><span>식재료 찾기 ›</span></div>${pic('i25', 'bimg')}</a>${bn.map(([id, n], k) => `<a class="bnr b${k + 1}" href="#item-${id}"><div><small>이번 주 가격 소식</small><b>${bnText(id, k)}</b><span>보러 가기 ›</span></div>${pic(id, 'bimg')}</a>`).join('')}</div><div class="dots">${[0, ...bn].map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>`;
   const quickHtml = `<div class="quick">${GROUPS.map((g, i) => `<a href="#group-${i}">${GIMG[i] ? pic(GIMG[i], 'qimg') : '<span class="qimg ph">…</span>'}<span>${esc(g)}</span></a>`).join('')}</div><a class="allbtn" href="#all">전체 식재료 ${D.items.length}개 모아보기 ›</a>`;
   $('#mn').innerHTML = `<a class="sbar" href="#search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>어떤 식재료를 찾으세요?</a>${fromNoti()}${banners}${quickHtml}
+  <div id="s-deal"></div>${shead(IC.down, '저렴하고 건강한 식재료', '일반 상품 평균보다 많이 저렴한 순', more('deal'))}<div class="hscroll">${deals.map(pTile).join('')}</div>
   <div id="s-mall"></div>${shead(IC.grid, '쇼핑몰별로 보기', '자주 쓰는 쇼핑몰의 상품만 모아 봐요')}<div class="gchips" role="group" aria-label="쇼핑몰로 고르기"><a href="#all" aria-current="true">전체</a>${D.malls.map((n, m) => `<a href="#all-m${m}">${esc(n)}</a>`).join('')}</div>
   <div id="s-fav"></div>${shead(IC.star, '자주 사는 식재료', '저장해 둔 식재료의 가장 저렴한 가격', more('fav'))}${fav.length ? `<div class="hscroll">${fav.map(x => iTile(x)).join('')}</div>` : emptyFav()}
-  <div id="s-deal"></div>${shead(IC.down, '저렴하고 건강한 식재료', '일반 상품 평균보다 저렴한 유기농·무농약 상품', more('deal'))}<div class="hscroll">${deals.map(pTile).join('')}</div>
   <div id="s-news"></div>${shead(IC.leaf, '이번 주 가격 소식', '저렴한 건강한 식재료가 많은 식재료', more('news'))}<div class="hscroll">${news.map(([id]) => iTile(id)).join('')}</div>
   <p class="fnote" id="s-basis">일반 평균가: ${basisText()}<br><a class="how" href="#basis">평균은 어떻게 구했나요? ›</a></p><p class="ver">v3 · <a href="#alert">알림 화면</a> · <a href="#credits">사진 출처</a></p>`;
   const bs = $('#bns'); bs.addEventListener('scroll', () => { const k = Math.round(bs.scrollLeft / bs.clientWidth); document.querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('on', j === k)); });
+  autoBanner(bs);
 }
 function listPage(kind) {
   const T = {fav: ['자주 사는 식재료', '저장해 둔 식재료의 가장 저렴한 가격'], deal: ['저렴하고 건강한 식재료', '일반 평균보다 저렴한 상품, 많이 저렴한 순'], news: ['이번 주 가격 소식', '저렴하고 건강한 식재료가 많은 순']}[kind];
@@ -478,7 +497,7 @@ function group(i, m = '') {
     $('#gl').innerHTML = `${stateBox('empty', `"${esc($('#gq').value.trim())}"은(는) ${esc(g)}에 없어요`, gs.length ? `${gs.map(esc).join(', ')}에 있어요` : '다른 이름으로 찾거나 전체 식재료에서 골라 보세요', gs.length ? gs.map(x => aBtn(`#group-${GROUPS.indexOf(x)}`, `${x}로 넘어가기 ›`, 1)).join('') : aBtn('#all', '전체 식재료 보기', 1))}${other.map(x => itemCard(x.id)).join('')}`; };
   $('#gq').addEventListener('input', draw);
 }
-const cardA = (p, it, top) => { const d = diffOf(p); return `<a class="card pcard" href="#p-${p.k}">${pic(p.i, 'thumb')}<div class="pbody"><div class="row"><span class="name">${esc(pname(p))}</span><span class="meta">${esc(D.malls[p.m])}</span></div><div class="row meta"><span>${qty(p)} · ${won(p.pr)}</span><span class="price" style="color:var(--ink)">${p.up ? per(it) + ' ' + won(p.up) : ''}</span></div>${top ? '<span class="low1">이 중 최저가</span>' : ''}${chips(p)}<div class="diff ${d.cls}">${esc(d.txt)}${d.d ? `<span class="meta" style="font-weight:500"> · ${per(it)} ${won(Math.abs(d.d))}</span>` : ''}</div></div></a>`; };
+const cardA = (p, it, top) => { const d = diffOf(p); return `<a class="card pcard${top ? ' top1' : ''}" href="#p-${p.k}">${top ? '<span class="low1">이 중 최저가</span>' : ''}${pic(p.i, 'thumb')}<div class="pbody"><div class="row"><span class="name">${esc(pname(p))}</span><span class="meta">${esc(D.malls[p.m])}</span></div><div class="row meta"><span>${qty(p)} · ${won(p.pr)}</span><span class="price" style="color:var(--ink)">${p.up ? per(it) + ' ' + won(p.up) : ''}</span></div>${chips(p)}<div class="diff ${d.cls}">${esc(d.txt)}${d.d ? `<span class="meta" style="font-weight:500"> · ${per(it)} ${won(Math.abs(d.d))}</span>` : ''}</div></div></a>`; };
 const cardB = (p, it, scale) => { const d = diffOf(p), r = ref(p); const w = p.up ? Math.min(100, p.up / scale * 100) : 0; return `<a class="card" href="#p-${p.k}"><div class="row"><span class="name">${esc(pname(p))}</span><span class="price">${p.up ? per(it) + ' ' + won(p.up) : '비교 정보 없음'}</span></div><div class="meta">${esc(D.malls[p.m])} · ${qty(p)} · ${won(p.pr)}</div>${chips(p)}${p.up && r ? `<div class="bar" aria-label="${esc(d.txt)}"><i class="${d.cls}" style="width:${w}%"></i><u style="left:${Math.min(100, r / scale * 100)}%"></u></div><div class="meta">${d.pct}% ${d.d < 0 ? '저렴' : '비쌈'}</div>` : `<div class="diff none">${esc(d.txt)}</div>`}</a>`; };
 function listHtml(it, ps, v) {
   if (!ps.length) return stateBox('empty', mallNow() === '' ? '이 표시가 붙은 상품이 없어요' : '조건에 맞는 상품이 없어요', mallNow() === '' ? '다른 인증·표시를 고르거나 거르기를 풀어 보세요' : '다른 인증·표시나 쇼핑몰을 골라 보세요', '<button class="main" data-f="">거르기 풀기</button>');
@@ -502,7 +521,7 @@ function item(id, v) {
   const lim = st.more[id] || 30, isFav = fav.includes(id);
   $('#mn').innerHTML = `${v !== 'a' || location.hash.startsWith('#v-') ? `<div class="pick" role="group" aria-label="화면 시안">${[['a','시안 1 글'],['b','시안 2 막대'],['c','시안 3 표시별 묶음']].map(([k, n]) => `<a class="btn" href="#v-${k}" aria-current="${v===k}" style="${v===k?'background:var(--ink);color:var(--card)':''}">${n}</a>`).join('')}</div>` : ''}
   <div class="cover">${pic(id)}<div class="cv"><b>${esc(it.name)}</b><div class="meta">건강한 식재료 ${all.length}개 · 쇼핑몰 6곳</div></div></div>
-  <div class="basis">${it.sub ? Object.entries(it.sub).map(([k, v]) => `일반 ${k} ${esc(it.name)} 평균 <b>${per(it)} ${won(v.mean)}</b> <span class="meta">(${v.n}개)</span>`).join('<br>') + `<br><span class="meta">고기 종류별로 따로 비교해요</span></div><div style="display:none">` : ''}${it.mean ? `일반 ${esc(it.name)} 평균 <b>${per(it)} ${won(it.mean)}</b>` : `<b>일반 ${esc(it.name)} 평균 확인은 아직 불가합니다</b><br>빠른 시일 내로 업데이트 하겠습니다`}<br><span class="meta">쇼핑몰 6곳 일반 상품 ${it.n}개 기준</span></div>
+  <div class="basis">${it.sub ? Object.entries(it.sub).map(([k, v]) => `일반 ${k} ${esc(it.name)} 평균 <b>${per(it)} ${won(v.mean)}</b> <span class="meta">(${v.n}개)</span>`).join('<br>') + `<br><span class="meta">고기 종류별로 따로 비교해요</span></div><div style="display:none">` : ''}${it.mean ? `일반 ${esc(it.name)} 평균 <b>${per(it)} ${won(it.mean)}</b>` : `<b>일반 ${esc(it.name)} 평균 확인은 아직 불가합니다</b><br>빠른 시일 내로 업데이트 하겠습니다`}<br><span class="meta">인증·표시가 없는 보통 상품 ${it.n}개의 평균 (쇼핑몰 6곳)</span></div>
   <a class="how" href="#basis">평균은 어떻게 구했나요? ›</a>
   <div class="tools"><button class="star" data-fav="${id}" aria-pressed="${isFav}">${isFav ? '★ 저장됨' : '☆ 자주 사는 식재료로 저장'}</button></div>
   ${v === 'c' ? '' : `<div class="dds"><label class="dd">인증·표시<select autocomplete="off" data-sel="f"${f ? ' class="on"' : ''}>${opt('', '전체', cntL(''), !f)}${avail.map(([n]) => opt(n, n, cntL(n), f === n)).join('')}</select></label><label class="dd">쇼핑몰<select autocomplete="off" data-sel="m"${m === '' ? '' : ' class="on"'}>${opt('', '전체', cntM(''), m === '')}${D.malls.map((n, k) => opt(k, n, cntM(k), m === k)).join('')}</select></label></div>${lowBtn(low, all.filter(p => hasL(p, f) && hasM(p, m) && isLow(p)).length, labChips(ks, f, cntL))}`}
@@ -517,12 +536,11 @@ function product(k) {
   const p = D.products[k]; if (!p) return home();
   const it = ITEMS[p.i], d = diffOf(p), r = ref(p);
   head(pname(p), it.group + ' › ' + it.name, true);
-  $('#mn').innerHTML = `${pic(p.i, 'pimg')}<div class="row" style="margin-top:14px"><span class="name" style="font-size:var(--fs-h)">${esc(pname(p))}</span><span class="meta">${esc(D.malls[p.m])}</span></div>
-  ${chips(p, true)}
+  $('#mn').innerHTML = `<figure class="pfig">${pic(p.i, 'pimg')}<figcaption>식재료 예시 사진 (실제 상품과 달라요)</figcaption></figure><div class="row" style="margin-top:14px"><span class="name" style="font-size:var(--fs-h)">${esc(pname(p))}</span><span class="meta">${esc(D.malls[p.m])}</span></div>
+  ${meanRows(p)}
   <p class="big ${d.cls ? 'diff ' + d.cls : ''}">${esc(d.txt)}</p><p class="meta" style="margin:0">${esc(d.long || d.why)}</p>
-  <div class="info"><div><span>가격</span><b>${won(p.pr)}</b> <span>${qty(p)}</span></div><div><span>${per(it)} 가격</span><b>${p.up ? won(p.up) : '알 수 없음'}</b></div><div class="wide"><span>일반 상품 평균가${p.f ? ' (' + esc(p.f) + ' 상품끼리)' : ''}</span><b>${r ? per(it) + ' ' + won(r) : '비교 정보 없음'}</b> <span>쇼핑몰 6곳 일반 상품 ${refN(p)}개</span><a class="how" href="#basis">평균은 어떻게 구했나요? ›</a></div><div class="wide"><span>${esc(D.malls[p.m])} 배송비</span><b>${SHIP[p.m][0]}</b> <span>${esc(SHIP[p.m][1])}</span></div></div>
+  <div class="info"><div><span>가격</span><b>${won(p.pr)}</b> <span>${qty(p)}</span></div><div><span>${per(it)} 가격</span><b>${p.up ? won(p.up) : '알 수 없음'}</b></div><div class="wide"><span>비교 기준: 일반 상품 평균가${p.f ? ' (' + esc(p.f) + ' 상품끼리)' : ''}</span><b>${r ? per(it) + ' ' + won(r) : '비교 정보 없음'}</b> <span>인증·표시가 없는 보통 상품 ${refN(p)}개의 평균 (쇼핑몰 6곳)</span><a class="how" href="#basis">평균은 어떻게 구했나요? ›</a></div><div class="wide"><span>${esc(D.malls[p.m])} 배송비</span><b>${SHIP[p.m][0]}</b> <span>${esc(SHIP[p.m][1])}</span></div></div>
   ${graphHtml(p, it, d, r)}
-  <p class="note">표시를 누르면 뜻을 볼 수 있어요</p>
   <details><summary>쇼핑몰 상품명 보기</summary><p class="meta">${esc(p.n)}</p></details>
   <div class="cta"><button class="main" data-go="${k}">${esc(D.malls[p.m])}에서 보기</button></div>`;
 }
@@ -588,7 +606,8 @@ function closeSh() {
 function sheet(html) { $('#sh').innerHTML = `<div class="sheet-bg" data-close><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`; const f = $('#sh button, #sh a'); f && f.focus(); }
 function labelSheet(l) { const v = LABELS[l]; sheet(`<h3>${esc(SHOW(l))}</h3><p class="meta">${esc(v.kind)}</p><dl><dt>보장해요</dt><dd>${esc(v.yes)}</dd><dt>보장 안 해요</dt><dd>${esc(v.no)}</dd><dt>근거</dt><dd>${esc(v.by)}</dd></dl><button style="width:100%" data-close>닫기</button>`); }
 function goSheet(k) { const p = D.products[k]; sheet(`<h3>${esc(D.malls[p.m])}로 이동할까요?</h3><div class="mini">${pic(p.i)}<div><b>${esc(pname(p))}</b><div class="meta">${won(p.pr)} · ${qty(p)}</div></div></div><p class="meta">${esc(shipText(p.m))}</p><p class="meta">실제 구매할 때는 지금과 가격·배송비가 다를 수 있어요</p><div class="acts"><button data-close>취소</button><a class="btn main" href="${esc(p.u)}" target="_blank" rel="noopener" data-went="${k}">이동</a></div>`); }
-function wentSheet(k) { const p = D.products[k]; sheet(stateBox('done', `${esc(D.malls[p.m])} 상품 페이지를 새 창에서 열었어요`, `가격은 ${(p.d || D.date).slice(5,7)*1}월 ${(p.d || D.date).slice(8)*1}일 조사 기준이라 쇼핑몰과 다를 수 있어요`, `<button data-close>이 상품 다시 보기</button><a class="btn main" href="#item-${p.i}" data-close>다른 상품 보기</a>`)); }
+async function copyName(k) { const n = D.products[k].n; let ok = false; try { await navigator.clipboard.writeText(n); ok = true; } catch (e) { const t = document.createElement('textarea'); t.value = n; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (x) {} t.remove(); } toast(ok ? '상품명을 복사했어요' : '복사하지 못했어요. 상품 화면에서 상품명을 볼 수 있어요'); }
+function wentSheet(k) { const p = D.products[k]; sheet(stateBox('done', `${esc(D.malls[p.m])} 상품 페이지를 새 창에서 열었어요`, `가격은 ${(p.d || D.date).slice(5,7)*1}월 ${(p.d || D.date).slice(8)*1}일 조사 기준이라 쇼핑몰과 다를 수 있어요.<br>페이지가 열리지 않으면 상품명을 복사해 ${esc(D.malls[p.m])}에서 찾아 주세요`, `<button data-copy="${k}">상품명 복사</button><button data-close>이 상품 다시 보기</button><a class="btn main" href="#item-${p.i}" data-close>다른 상품 보기</a>`)); }
 
 const curItem = () => (location.hash.match(/^#item-(i\d+)(?:-m\d)?$/) || [, 'i06'])[1];
 const mallNow = () => { const h = location.hash; if (h in st.mall) return st.mall[h]; const x = h.match(/^#item-i\d+-m(\d)$/); return x && D.malls[x[1]] ? +x[1] : ''; };
@@ -663,8 +682,10 @@ function route() {
   const isNew = navNew; navNew = false; curHash = location.hash;
   if ($('#sh .drawer-bg')) closeSh(); else $('#sh').innerHTML = '';
   document.body.classList.remove('has-cta');
-  const h = location.hash.slice(1) || 'home';
+  let h = location.hash.slice(1) || 'home';
   let m;
+  // 주소 끝에 #alert-i06 처럼 붙이면 알림 식재료를 정할 수 있음 (시연용)
+  if ((m = h.match(/^alert-(i\d+)$/)) && ITEMS[m[1]]) { NOTI = m[1]; h = 'alert'; }
   // 알림(잠금) 화면은 한 화면에 고정: 휠로 위아래로 움직이지 않게 함
   $('#scr').style.overflow = h === 'alert' ? 'hidden' : '';
   if (h === 'alert') $('#scr').scrollTop = 0;
@@ -694,7 +715,7 @@ function route() {
 }
 document.addEventListener('submit', e => { if (e.target.id === 'sf') { e.preventDefault(); st.q = $('#q').value; search(st.q); } });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-back],[data-f],[data-more],[data-fav],[data-label],[data-go],[data-went],[data-close],[data-open],[data-low],[data-lab],[data-rec]');
+  const t = e.target.closest('[data-back],[data-f],[data-more],[data-fav],[data-label],[data-go],[data-went],[data-close],[data-open],[data-low],[data-lab],[data-rec],[data-copy]');
   if (!t) return;
   if (t.dataset.went) { const k = t.dataset.went; setTimeout(() => wentSheet(k), 50); return; }
   if (t.matches('[data-close]') && (e.target === t || t.tagName !== 'DIV')) { if (t.tagName !== 'A') e.preventDefault(); closeSh(); return; }
@@ -718,6 +739,7 @@ document.addEventListener('click', e => {
   else if (t.dataset.fav) { const id = t.dataset.fav; fav = fav.includes(id) ? fav.filter(x => x !== id) : [...fav, id]; saveFav(); item(id, curVar()); toast(fav.includes(id) ? '자주 사는 식재료에 저장했어요' : '자주 사는 식재료에서 뺐어요'); }
   else if (t.dataset.label) labelSheet(t.dataset.label);
   else if (t.dataset.go) goSheet(t.dataset.go);
+  else if (t.dataset.copy) copyName(t.dataset.copy);
 });
 document.addEventListener('change', e => {
   const pk = e.target.dataset && e.target.dataset.pick;
