@@ -46,16 +46,18 @@ th,td{text-align:left;padding:26px 0;border-bottom:2px solid var(--line);vertica
 thead th{font-size:30px;color:var(--sub);padding-top:0}
 td{white-space:nowrap;padding-left:32px;font-weight:800;font-size:40px}
 td.up{color:var(--g)}
+.big3{font-size:88px;font-weight:800;line-height:1.1;letter-spacing:-.03em;color:var(--sale-t);margin-top:44px}
+.why{font-size:38px;line-height:1.5;margin-top:24px}
 .lk{font-size:30px;font-weight:700;color:var(--g);margin:36px 0 14px}
 .link{display:block;width:100%;border:2px solid var(--line);border-radius:20px;padding:12px}
 .next{margin-top:40px;background:var(--g2);border-radius:28px;padding:36px 40px;font-size:36px;line-height:1.5}
 .next b{color:var(--g)}
 /* 4 */
-#s5{grid-template-rows:auto 1fr;row-gap:72px}
-#s5 dl{display:grid;align-content:start}
-#s5 div{display:grid;grid-template-columns:680px 1fr;column-gap:60px;padding:46px 0;border-top:2px solid var(--line);align-items:baseline}
-#s5 dt{font-size:50px;font-weight:800;color:var(--g)}
-#s5 dd{font-size:42px;line-height:1.5}
+#s6{grid-template-rows:auto 1fr;row-gap:72px}
+#s6 dl{display:grid;align-content:start}
+#s6 div{display:grid;grid-template-columns:680px 1fr;column-gap:60px;padding:46px 0;border-top:2px solid var(--line);align-items:baseline}
+#s6 dt{font-size:50px;font-weight:800;color:var(--g)}
+#s6 dd{font-size:42px;line-height:1.5}
 #nav{position:fixed;right:20px;bottom:14px;display:flex;align-items:center;gap:4px;font-size:15px;color:#5c625c;background:rgb(255 255 255/.9);border-radius:99px;padding:2px 6px}
 #nav button{font:inherit;font-size:20px;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;border-radius:50%}
 #nav button:hover{background:var(--box)}
@@ -89,12 +91,19 @@ td.up{color:var(--g)}
   <div><table><thead><tr><th scope="col">사용성 테스트</th><th scope="col" style="padding-left:32px">1차 (v2)</th><th scope="col" style="padding-left:32px">2차 (v3 초안)</th></tr></thead>
   <tbody><tr><th scope="row">평균 가격을 구한<br>방법을 말했다</th><td>2명 중 0명</td><td class="up">3명 중 3명</td></tr></tbody></table>
   <p class="lk">가격 바로 아래에서 설명을 연다</p>
-  <img class="link" src="img/link.jpg" alt="일반 상추 평균 100g당 2,049원 아래에 「평균은 어떻게 구했나요?」 링크가 있다">
-  <p class="next">2차에서 새로 막힌 곳: <b>인증·표시의 뜻</b>.<br>누르지 않아도 뜻이 보이게 고쳤다.</p></div>
+  <img class="link" src="img/link.jpg" alt="일반 상추 평균 100g당 2,049원 아래에 「평균은 어떻게 구했나요?」 링크가 있다"></div>
   <figure><figcaption>고치기 전 (v2)</figcaption><div class="ph"><img src="img/v2-basis.jpg" alt="v2의 평균 설명 화면. 네 단계의 긴 글이다"></div></figure>
   <figure class="v3"><figcaption>고친 뒤 (v3)</figcaption><div class="ph"><img src="img/s7.jpg" alt="v3의 평균 설명 화면. 맨 위에 한 문장 요약과 상추 예가 있다"></div></figure>
 </section>
-<section class="s" id="s5" aria-label="5장">
+<section class="s ba" id="s5" aria-label="5장">
+  <h2>인증·표시의 뜻을 바로 보이게 했다</h2>
+  <div><p class="big3">3명 모두 막혔다</p>
+  <p class="why">2차 테스트에서 상품에 붙은 표시가<br>무슨 뜻인지 확인하는 과업</p>
+  <p class="next">표시를 눌러야 뜻이 나왔고, 그 안내는 화면 맨 아래에 있었다. 이제 <b>누르지 않아도 뜻 한 줄</b>이 보인다.</p></div>
+  <figure><figcaption>고치기 전 (v3 초안)</figcaption><div class="ph"><img src="img/draft-p.jpg" alt="v3 초안의 상품 화면. 무농약 표시만 있고 뜻은 보이지 않는다"></div></figure>
+  <figure class="v3"><figcaption>고친 뒤 (v3)</figcaption><div class="ph"><img src="img/v3-p.jpg" alt="v3의 상품 화면. 무농약 표시와 「합성농약을 안 썼어요」가 함께 보인다"></div></figure>
+</section>
+<section class="s" id="s6" aria-label="6장">
   <h2>다음에 할 것</h2>
   <dl>
   <div><dt>가격 자동 갱신</dt><dd>지금은 12월 23일에 조사한 가격이다.<br>쇼핑몰과 제휴해 자동으로 바뀌게 한다.</dd></div>
