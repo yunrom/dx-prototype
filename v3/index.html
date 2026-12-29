@@ -108,7 +108,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;c
 .sec{background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
 .sec .card{box-shadow:none;padding:0}
 .sec h3{margin:0 0 8px;font-size:var(--fs-b);display:flex;justify-content:space-between}
-.phone{background:#3a2a1a url(img/bg_dog2.jpg) center bottom/cover no-repeat;color:#fff;position:relative;min-height:calc(100% + 134px);box-sizing:border-box;padding:60px 14px;margin:-4px -16px -130px}
+.phone{background:#1d3a22 url(img/bg_child.jpg) center bottom/cover no-repeat;color:#fff;position:relative;min-height:calc(100% + 134px);box-sizing:border-box;padding:60px 14px;margin:-4px -16px -130px}
 .phone .time{text-align:center;font-size:64px;font-weight:300;margin:10px 0 2px;text-shadow:0 2px 12px rgb(0 0 0/.35)}
 .phone .date{text-align:center;opacity:.95;margin-bottom:40px;text-shadow:0 1px 8px rgb(0 0 0/.4)}
 .noti{display:flex;gap:12px;align-items:center;background:rgb(255 255 255/.88);backdrop-filter:blur(12px);box-shadow:0 4px 16px rgb(0 0 0/.15);color:#111;border-radius:22px;padding:12px 14px;text-decoration:none}
@@ -468,7 +468,7 @@ function labels() {
 function credits() {
   head('사진 출처', '홈', true);
   const C = window.IMG_CREDITS || {};
-  $('#mn').innerHTML = `<p class="meta">식재료 사진은 공공누리 제1유형 공공저작물과 위키미디어 공용·플리커·rawpixel의 자유 이용 사진을 이용하였습니다.</p><div class="card"><b>알림 화면 배경 (강아지)</b><div class="meta">Viljo koirarannalla 19 · kallerna · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Viljo_koirarannalla_19.jpg" target="_blank" rel="noopener">원본</a></div></div><div class="list">${Object.entries(C).filter(([id]) => ITEMS[id]).map(([id, c]) => `<div class="card"><b>${esc(ITEMS[id].name)}</b><div class="meta">${esc(c.author)} · ${esc(c.license)}</div><a class="meta" href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.title)}</a></div>`).join('')}</div>`;
+  $('#mn').innerHTML = `<p class="meta">식재료 사진은 공공누리 제1유형 공공저작물과 위키미디어 공용·플리커·rawpixel의 자유 이용 사진을 이용하였습니다.</p><div class="card"><b>알림 화면 배경 (아이)</b><div class="meta">Flowers 08 · US Nessie · CC BY-SA 3.0 · 자르고 위쪽을 늘림 · <a href="https://commons.wikimedia.org/wiki/File:Flowers_08.jpg" target="_blank" rel="noopener">원본</a></div></div><div class="list">${Object.entries(C).filter(([id]) => ITEMS[id]).map(([id, c]) => `<div class="card"><b>${esc(ITEMS[id].name)}</b><div class="meta">${esc(c.author)} · ${esc(c.license)}</div><a class="meta" href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.title)}</a></div>`).join('')}</div>`;
 }
 // 찾기 화면의 추천: 일반 평균보다 저렴한 인증 상품을 식재료마다 하나씩 골라 섞음. 새로 들어올 때마다 바뀌고, 상품을 보고 뒤로 오면 그대로
 const recPool = m => D.items.map(i => inMall(i.id, m).filter(p => !p.f && !p.l.every(l => l === 'GAP' || l === '친환경') && (diffOf(p).d ?? 1) < 0 && diffOf(p).pct >= 1).sort((a, b) => a.up - b.up)[0]).filter(Boolean);
