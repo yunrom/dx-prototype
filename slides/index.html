@@ -69,12 +69,8 @@ td.up{color:var(--g)}
 .d64{grid-template-columns:repeat(10,58px);gap:16px}
 .d64 i{height:58px}
 .d64 i.f{background:var(--g)}
-#s3 .big{color:var(--g);font-size:92px}
-#s3 table{margin-top:10px}
-#s3 small{margin-top:14px}
-#s3{row-gap:22px}
-#s3 th,#s3 td{padding:4px 0;font-size:34px}
-#s3 td{text-align:right;color:var(--g)}
+#s3 .q{column-gap:80px}
+#s3 .q p{font-size:42px}
 #s8{row-gap:52px}
 #s8 div{padding:32px 0}
 .src{font-size:26px;line-height:1.5;color:var(--sub)}
@@ -90,6 +86,7 @@ td.up{color:var(--g)}
 @media screen and (prefers-reduced-motion:no-preference){
 @keyframes fill{from{background:#cfd8d2;scale:.55}}
 .s.on .dots i.f{animation:fill .3s calc(var(--i)*.05s) backwards}
+.s.on .d66 i.f{animation-delay:calc(var(--i)*.012s)}
 }
 @media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#view{position:static;overflow:visible}#stage{position:static;transform:none!important;height:auto}.s{position:relative;display:grid;height:1080px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}#nav,.demo{display:none}}
 </style>
@@ -102,27 +99,26 @@ td.up{color:var(--g)}
 </section>
 <section class="s" id="s2" aria-label="2장">
   <h2>비싸다는 판단은 느낌이었다</h2>
-  <a class="demo" href="https://healthy-price.vercel.app/v3/#alert-i06" target="_blank" rel="noopener">시연하기 ›</a>
   <div class="q"><div class="dots" role="img" aria-label="23명 중 10명"></div>
   <div><div class="big">23명 중 10명</div><p>일반 상품을 고르고도<br>가격 차이는 기억하지 못했다</p><small>설문 29명 중, 유기농·무항생제 상품을 보고도<br>일반 상품을 고른 적이 있는 23명</small></div></div>
   <p class="prob">건강한 식재료를 사고 싶지만 가격이 부담되는 사람은, 일반 상품보다 <b>얼마나 더 비싼지 판단하지 못해</b> 포기하거나 아무거나 고른다.</p>
 </section>
 <section class="s" id="s3" aria-label="3장">
-  <h2>평균이 더 저렴한 식재료는 일부였다</h2>
-  <div class="q"><div class="dots d66" role="img" aria-label="66개 중 8개"></div>
-  <div><div class="big">66개 중 8개</div>
-  <table><tbody><tr><th scope="row">오리고기</th><td>18% 저렴</td></tr><tr><th scope="row">로메인</th><td>17% 저렴</td></tr><tr><th scope="row">생닭</th><td>12% 저렴</td></tr><tr><th scope="row">딸기</th><td>10% 저렴</td></tr><tr><th scope="row">쌈채소</th><td>9% 저렴</td></tr><tr><th scope="row">상추</th><td>6% 저렴</td></tr></tbody></table>
-  <small>건강한 상품이 5개 이상인 식재료 66개의 평균을 비교<br>그 밖에 돼지 앞다리살 5%, 새송이버섯 2%<br>12월 29일 조사, 쿠팡은 대부분 12월 21~23일</small></div></div>
-  <p class="prob">나머지 58개는 건강한 상품의 평균이 더 비쌌다. 58개의 중간값은 <b>50% 더 비싸다</b>.</p>
+  <h2>건강한 식재료는 대부분 더 비쌌다</h2>
+  <div class="q"><div class="dots d66" role="img" aria-label="66개 중 58개"></div>
+  <div><div class="big">66개 중 58개</div><p>건강한 상품의 평균이 더 비쌌다<br>58개의 중간값은 50% 더 비싸다</p>
+  <small>건강한 상품이 5개 이상인 식재료 66개의 평균을 비교<br>12월 29일 조사, 쿠팡은 대부분 12월 21~23일</small></div></div>
+  <p class="prob">비싸다는 생각은 대체로 맞았다. 하지만 <b>모든 상품이 비싼 것은 아니었다</b>.</p>
 </section>
 <section class="s li" id="s4" aria-label="4장">
-  <h2>건강한 식재료가 더 저렴할 때도 있다</h2>
+  <h2>그래도 저렴한 상품은 있다</h2>
+  <a class="demo" href="https://healthy-price.vercel.app/v3/#alert-i06" target="_blank" rel="noopener">시연하기 ›</a>
   <dl>
-  <div><dt>계약재배 가격은 덜 변할 수 있다</dt><dd>2011년 장마 때 대구의 적상추 100g은<br>일반 2,340원, 유기농 866~933원이었다.</dd></div>
-  <div><dt>지금 일반 상추가 비싸다</dt><dd>적상추 100g의 전국 평균 소매가격은 1,872원으로<br>1년 전보다 97.9% 올랐다.</dd></div>
-  <div><dt>반대로 더 벌어질 때도 있다</dt><dd>올해 배추 10kg의 산지 가격은<br>일반 약 3,500원, 친환경(한 업체) 약 7,500원이다.</dd></div>
+  <div><dt>상품마다 다르다</dt><dd>건강한 상품 1,559개 중 415개는<br>일반 상품 평균보다 저렴했다.</dd></div>
+  <div><dt>때에 따라 다르다</dt><dd>2011년 장마 때 대구의 적상추 100g은<br>일반 2,340원, 유기농 866~933원이었다.</dd></div>
+  <div><dt>그래서 만들었다</dt><dd>건강한 식재료를 저렴하게 사고 싶은 사람에게<br>쇼핑몰 6곳에서 저렴한 상품을 찾아 준다.</dd></div>
   </dl>
-  <p class="src">자료: 매일신문 2011.8.4 · 매일신문 2026.12.28(한국농수산식품유통공사 조사) · 한국농어민신문 2026.12.4</p>
+  <p class="src">자료: 직접 조사 2026.12.29 · 매일신문 2011.8.4</p>
 </section>
 <section class="s ba" id="s5" aria-label="5장">
   <h2>알림에서 본 식재료를 바로 찾게 했다</h2>
@@ -162,7 +158,7 @@ td.up{color:var(--g)}
 <nav id="nav" aria-label="슬라이드 넘기기"><button id="pv" aria-label="이전">‹</button><span id="no"></span><button id="nx" aria-label="다음">›</button></nav>
 <script>
 const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.s')];
-const dots=(q,n,f)=>$(q).innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<f?'f':''}"></i>`).join('');dots('#s2 .dots',23,10);dots('.d66',66,8);
+const dots=(q,n,f)=>$(q).innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<f?'f':''}"></i>`).join('');dots('#s2 .dots',23,10);dots('.d66',66,58);
 S.forEach(s=>s.querySelectorAll('.dots').forEach(b=>[...b.children].forEach((e,i)=>e.style.setProperty('--i',i))));
 let n=0,z=0;
 function draw(){S.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('z1',i===n&&z===1);s.classList.toggle('z2',i===n&&z===2)});$('#no').textContent=`${n+1} / ${S.length}`;
