@@ -37,12 +37,23 @@ h2{font-size:76px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
 .demo{position:absolute;right:120px;top:108px;font-size:32px;font-weight:700;color:#fff;background:var(--g);border-radius:99px;padding:18px 36px;text-decoration:none}
 /* 3 */
 .ba{grid-template-columns:1fr 390px 390px;column-gap:64px;grid-template-rows:auto 1fr;row-gap:48px}
-.ba h2{grid-column:1/-1}
+.ba h2{grid-column:1/-1;font-size:68px;line-height:91px;white-space:nowrap}
 .ba figure{margin:0}
 .ba figcaption{font-size:34px;font-weight:700;margin-bottom:20px;color:var(--sub)}
 .ba figure.v3 figcaption{color:var(--g)}
 .ba .ph{height:690px}
 .ba figure.v3 .ph{border-color:var(--g)}
+.ba>div{width:772px}
+.ba figure{cursor:pointer;position:absolute;top:235px;left:956px;width:390px;transform-origin:0 0;--x:174px}
+.ba figure.v3{left:1410px;--x:-280px}
+.ba figcaption{line-height:1.2}
+@media screen{
+.ba.z1 figure:not(.v3),.ba.z2 figure.v3{transform:translate(var(--x),-207px) scale(1.36);z-index:1}
+.ba.z1 figure.v3,.ba.z2 figure:not(.v3){opacity:0;pointer-events:none}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+.ba figure{transition:transform .5s cubic-bezier(.3,.1,.2,1),opacity .3s}
+}
 table{border-collapse:collapse;width:100%;font-size:36px;line-height:1.4}
 th,td{text-align:left;padding:26px 0;border-bottom:2px solid var(--line);vertical-align:middle;font-weight:500}
 thead th{font-size:30px;color:var(--sub);padding-top:0}
@@ -76,6 +87,10 @@ td.up{color:var(--g)}
 #nav button{font:inherit;font-size:20px;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;border-radius:50%}
 #nav button:hover{background:var(--box)}
 :focus-visible{outline:4px solid var(--sale);outline-offset:3px}
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes fill{from{background:#cfd8d2;scale:.55}}
+.s.on .dots i.f{animation:fill .3s calc(var(--i)*.05s) backwards}
+}
 @media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#view{position:static;overflow:visible}#stage{position:static;transform:none!important;height:auto}.s{position:relative;display:grid;height:1080px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}#nav,.demo{display:none}}
 </style>
 </head>
@@ -114,8 +129,8 @@ td.up{color:var(--g)}
   <div><table><thead><tr><th scope="col">사용성 테스트</th><th scope="col" style="padding-left:32px">1차 (v2)</th><th scope="col" style="padding-left:32px">2차 (v3 초안)</th></tr></thead>
   <tbody><tr><th scope="row">알림에서 본<br>식재료를 골랐다</th><td>2명 중 0명</td><td class="up">3명 중 3명</td></tr></tbody></table>
   <p class="next">홈에 알림 이야기가 없어 다른 식재료를 골랐다. <b>방금 알림에서 본 식재료</b>를 홈 맨 위에 넣었다.</p></div>
-  <figure><figcaption>고치기 전 (v2)</figcaption><div class="ph"><img src="img/v2-home.jpg" alt="v2 홈 화면. 알림에서 본 식재료가 없다"></div></figure>
-  <figure class="v3"><figcaption>고친 뒤 (v3)</figcaption><div class="ph"><img src="img/s2.jpg" alt="v3 홈 화면. 검색창 아래에 방금 알림에서 본 식재료 상추가 있다"></div></figure>
+  <figure><figcaption>v2</figcaption><div class="ph"><img src="img/v2-home.jpg" alt="v2 홈 화면. 알림에서 본 식재료가 없다"></div></figure>
+  <figure class="v3"><figcaption>v3</figcaption><div class="ph"><img src="img/s2.jpg" alt="v3 홈 화면. 검색창 아래에 방금 알림에서 본 식재료 상추가 있다"></div></figure>
 </section>
 <section class="s ba" id="s6" aria-label="6장">
   <h2>평균 구하는 법을 한 문장으로 요약했다</h2>
@@ -123,16 +138,16 @@ td.up{color:var(--g)}
   <tbody><tr><th scope="row">평균 가격을 구한<br>방법을 말했다</th><td>2명 중 0명</td><td class="up">3명 중 3명</td></tr></tbody></table>
   <p class="lk">가격 바로 아래에서 설명을 연다</p>
   <img class="link" src="img/link.jpg" alt="일반 상추 평균 100g당 2,530원 아래에 「평균은 어떻게 구했나요?」 링크가 있다"></div>
-  <figure><figcaption>고치기 전 (v2)</figcaption><div class="ph"><img src="img/v2-basis.jpg" alt="v2의 평균 설명 화면. 네 단계의 긴 글이다"></div></figure>
-  <figure class="v3"><figcaption>고친 뒤 (v3)</figcaption><div class="ph"><img src="img/s7.jpg" alt="v3의 평균 설명 화면. 맨 위에 한 문장 요약과 상추 예가 있다"></div></figure>
+  <figure><figcaption>v2</figcaption><div class="ph"><img src="img/v2-basis.jpg" alt="v2의 평균 설명 화면. 네 단계의 긴 글이다"></div></figure>
+  <figure class="v3"><figcaption>v3</figcaption><div class="ph"><img src="img/s7.jpg" alt="v3의 평균 설명 화면. 맨 위에 한 문장 요약과 상추 예가 있다"></div></figure>
 </section>
 <section class="s ba" id="s7" aria-label="7장">
   <h2>인증·표시의 뜻을 바로 보이게 했다</h2>
   <div><p class="big3">3명 모두 막혔다</p>
   <p class="why">2차 테스트에서 상품에 붙은 표시가<br>무슨 뜻인지 확인하는 과업</p>
   <p class="next">표시를 눌러야 뜻이 나왔고, 그 안내는 화면 맨 아래에 있었다. 이제 <b>누르지 않아도 뜻 한 줄</b>이 보인다.</p></div>
-  <figure><figcaption>고치기 전 (v3 초안)</figcaption><div class="ph"><img src="img/draft-p.jpg" alt="v3 초안의 상품 화면. 무농약 표시만 있고 뜻은 보이지 않는다"></div></figure>
-  <figure class="v3"><figcaption>고친 뒤 (v3)</figcaption><div class="ph"><img src="img/v3-p.jpg" alt="v3의 상품 화면. 무농약 표시와 「합성농약을 안 썼어요」가 함께 보인다"></div></figure>
+  <figure><figcaption>v3 초안</figcaption><div class="ph"><img src="img/draft-p.jpg" alt="v3 초안의 상품 화면. 무농약 표시만 있고 뜻은 보이지 않는다"></div></figure>
+  <figure class="v3"><figcaption>v3</figcaption><div class="ph"><img src="img/v3-p.jpg" alt="v3의 상품 화면. 무농약 표시와 「합성농약을 안 썼어요」가 함께 보인다"></div></figure>
 </section>
 <section class="s li" id="s8" aria-label="8장">
   <h2>다음에 할 것</h2>
@@ -148,12 +163,16 @@ td.up{color:var(--g)}
 <script>
 const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.s')];
 const dots=(q,n,f)=>$(q).innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<f?'f':''}"></i>`).join('');dots('#s2 .dots',23,10);dots('.d66',66,8);
-let n=0;
-function draw(){S.forEach((s,i)=>s.classList.toggle('on',i===n));$('#no').textContent=`${n+1} / ${S.length}`;
+S.forEach(s=>s.querySelectorAll('.dots').forEach(b=>[...b.children].forEach((e,i)=>e.style.setProperty('--i',i))));
+let n=0,z=0;
+function draw(){S.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('z1',i===n&&z===1);s.classList.toggle('z2',i===n&&z===2)});$('#no').textContent=`${n+1} / ${S.length}`;
   history.replaceState(null,'','#'+(n+1))}
-function go(d){if(n+d>=0&&n+d<S.length)n+=d;draw()}
+// 5~7장: 한 번 누르면 앞 버전, 한 번 더 누르면 v3 화면을 크게 보여 준다
+const zs=i=>S[i].classList.contains('ba')?2:0;
+function go(d){if(z+d>=0&&z+d<=zs(n))z+=d;else if(n+d>=0&&n+d<S.length){n+=d;z=d<0?zs(n):0}draw()}
+document.querySelectorAll('.ba figure').forEach(f=>f.onclick=()=>{const k=f.classList.contains('v3')?2:1;z=z===k?0:k;draw()});
 function fit(){const z=Math.min($("#view").clientWidth/1920,$("#view").clientHeight/1080);$('#stage').style.transform=`scale(${z}) translate(-50%,-50%)`}
-const read=()=>{const v=parseInt(location.hash.slice(1));if(v>=1&&v<=S.length)n=v-1;draw()};
+const read=()=>{const v=parseInt(location.hash.slice(1));if(v>=1&&v<=S.length&&v-1!==n){n=v-1;z=0}draw()};
 $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.target.closest('button,a'))){e.preventDefault();go(1)}
