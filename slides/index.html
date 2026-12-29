@@ -47,12 +47,23 @@ h2{font-size:76px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
 .ba figure{cursor:pointer;position:absolute;top:235px;left:956px;width:390px;transform-origin:0 0;--x:174px}
 .ba figure.v3{left:1410px;--x:-280px}
 .ba figcaption{line-height:1.2}
+/* 7장 v3 초안: 커진 뒤 「무농약」이 눌리고 설명 창이 올라온다 */
+#s7 .ph{position:relative}
+.dim,.tap,.sh{position:absolute}
+.dim{inset:0;background:rgb(10 30 15/.45);opacity:0}
+.tap{left:53px;top:366px;width:72px;height:72px;margin:-36px;border-radius:50%;background:rgb(194 64 47/.45);opacity:0}
+.ph .sh{left:0;bottom:0;border-radius:27px 27px 0 0;transform:translateY(101%)}
 @media screen{
+#s7.z1 .dim{opacity:1}#s7.z1 .sh{transform:none}
 .ba.z1 figure:not(.v3),.ba.z2 figure.v3{transform:translate(var(--x),-207px) scale(1.36);z-index:1}
 .ba.z1 figure.v3,.ba.z2 figure:not(.v3){opacity:0;pointer-events:none}
 }
 @media screen and (prefers-reduced-motion:no-preference){
 .ba figure{transition:transform .5s cubic-bezier(.3,.1,.2,1),opacity .3s}
+.dim,.sh{transition:opacity .2s,transform .2s}
+#s7.z1 .dim,#s7.z1 .sh{transition:opacity .35s .8s,transform .45s .8s cubic-bezier(.2,.8,.3,1)}
+#s7.z1 .tap{animation:tap .5s .4s ease-out}
+@keyframes tap{0%{opacity:0;scale:1.6}40%{opacity:1;scale:.8}100%{opacity:0;scale:1.3}}
 }
 table{border-collapse:collapse;width:100%;font-size:36px;line-height:1.4}
 th,td{text-align:left;padding:26px 0;border-bottom:2px solid var(--line);vertical-align:middle;font-weight:500}
@@ -142,7 +153,7 @@ td.up{color:var(--g)}
   <div><p class="big3">3명 모두 막혔다</p>
   <p class="why">2차 테스트에서 상품에 붙은 표시가<br>무슨 뜻인지 확인하는 과업</p>
   <p class="next">표시를 눌러야 뜻이 나왔고, 그 안내는 화면 맨 아래에 있었다. 이제 <b>누르지 않아도 뜻 한 줄</b>이 보인다.</p></div>
-  <figure><figcaption>v3 초안</figcaption><div class="ph"><img src="img/draft-p.jpg" alt="v3 초안의 상품 화면. 무농약 표시만 있고 뜻은 보이지 않는다"></div></figure>
+  <figure><figcaption>v3 초안</figcaption><div class="ph"><img src="img/draft-p.jpg" alt="v3 초안의 상품 화면. 무농약 표시만 있고 뜻은 보이지 않는다"><i class="dim"></i><i class="tap"></i><img class="sh" src="img/draft-sheet.jpg" alt="무농약을 누르면 나오는 설명 창"></div></figure>
   <figure class="v3"><figcaption>v3</figcaption><div class="ph"><img src="img/v3-p.jpg" alt="v3의 상품 화면. 무농약 표시와 「합성농약을 안 썼어요」가 함께 보인다"></div></figure>
 </section>
 <section class="s li" id="s8" aria-label="8장">
