@@ -459,7 +459,7 @@ function basis() {
   const x = ITEMS.i06, b = (byItem.i06 || []).filter(p => p.l.some(l => l === '유기농' || l === '무농약') && (diffOf(p).d ?? 1) < 0).sort((a, b) => a.up - b.up)[0], d = b && diffOf(b), date = `${+D.date.slice(5,7)}월 ${+D.date.slice(8)}일`;
   $('#mn').innerHTML = `<div class="bsum">쇼핑몰 6곳의 일반 상품 가격을<br><em>100g당으로 바꿔 평균</em> 냈어요</div>
   <div class="card bex"><b>예: ${esc(x.name)}</b><div class="ln"><span>일반 ${esc(x.name)} ${x.n}개의 평균</span><b>100g당 ${won(x.mean)}</b></div>${b ? `<div class="ln"><span>${esc(b.l[0])} ${esc(x.name)} (${esc(D.malls[b.m])})</span><b>100g당 ${won(b.up)}</b></div><div class="ln"><span>평균보다</span><b class="pct down">${won(-d.d)} (${d.pct}%) 저렴</b></div>` : ''}</div>
-  <h2>이렇게 구했어요</h2><div class="list">${step(1, '모으기', `${D.malls.join('·')}에서 인증·표시가 없는 일반 상품을 모아요.`)}${step(2, '100g당으로 바꾸기', '상품마다 용량이 달라서 같은 무게로 맞춰요. 달걀은 한 알당이에요.')}${step(3, '평균 내기', '모두 더해 상품 수로 나눠요. 일반 상품이 5개보다 적으면 비교하지 않아요.')}</div><p class="fnote">${D.date.slice(0,4)}년 ${date} 가격 기준. SSG·쿠팡 일부는 12월 21일 가격이에요.</p>`;
+  <h2>이렇게 구했어요</h2><div class="list">${step(1, '모으기', `${D.malls.join('·')}에서 인증·표시가 없는 일반 상품을 모아요.`)}${step(2, '100g당으로 바꾸기', '상품마다 용량이 달라서 같은 무게로 맞춰요. 달걀은 한 알당이에요.')}${step(3, '평균 내기', '모두 더해 상품 수로 나눠요. 일반 상품이 5개보다 적으면 비교하지 않아요.')}</div><p class="fnote">${D.date.slice(0,4)}년 ${date} 가격 기준. 쿠팡 상품은 대부분 12월 21~23일 가격이에요.</p>`;
 }
 function labels() {
   head('인증·표시 뜻', '홈', true);
@@ -539,7 +539,7 @@ function product(k) {
   $('#mn').innerHTML = `<figure class="pfig">${pic(p.i, 'pimg')}<figcaption>식재료 예시 사진 (실제 상품과 달라요)</figcaption></figure><div class="row" style="margin-top:14px"><span class="name" style="font-size:var(--fs-h)">${esc(pname(p))}</span><span class="meta">${esc(D.malls[p.m])}</span></div>
   ${meanRows(p)}
   <p class="big ${d.cls ? 'diff ' + d.cls : ''}">${esc(d.txt)}</p><p class="meta" style="margin:0">${esc(d.long || d.why)}</p>
-  <div class="info"><div><span>가격</span><b>${won(p.pr)}</b> <span>${qty(p)}</span></div><div><span>${per(it)} 가격</span><b>${p.up ? won(p.up) : '알 수 없음'}</b></div><div class="wide"><span>비교 기준: 일반 상품 평균가${p.f ? ' (' + esc(p.f) + ' 상품끼리)' : ''}</span><b>${r ? per(it) + ' ' + won(r) : '비교 정보 없음'}</b> <span>인증·표시가 없는 보통 상품 ${refN(p)}개의 평균 (쇼핑몰 6곳)</span><a class="how" href="#basis">평균은 어떻게 구했나요? ›</a></div><div class="wide"><span>${esc(D.malls[p.m])} 배송비</span><b>${SHIP[p.m][0]}</b> <span>${esc(SHIP[p.m][1])}</span></div></div>
+  <div class="info"><div><span>가격</span><b>${won(p.pr)}</b> <span>${qty(p)}${p.d ? ` · ${+p.d.slice(5,7)}월 ${+p.d.slice(8)}일 가격` : ''}</span></div><div><span>${per(it)} 가격</span><b>${p.up ? won(p.up) : '알 수 없음'}</b></div><div class="wide"><span>비교 기준: 일반 상품 평균가${p.f ? ' (' + esc(p.f) + ' 상품끼리)' : ''}</span><b>${r ? per(it) + ' ' + won(r) : '비교 정보 없음'}</b> <span>인증·표시가 없는 보통 상품 ${refN(p)}개의 평균 (쇼핑몰 6곳)</span><a class="how" href="#basis">평균은 어떻게 구했나요? ›</a></div><div class="wide"><span>${esc(D.malls[p.m])} 배송비</span><b>${SHIP[p.m][0]}</b> <span>${esc(SHIP[p.m][1])}</span></div></div>
   ${graphHtml(p, it, d, r)}
   <details><summary>쇼핑몰 상품명 보기</summary><p class="meta">${esc(p.n)}</p></details>
   <div class="cta"><button class="main" data-go="${k}">${esc(D.malls[p.m])}에서 보기</button></div>`;
